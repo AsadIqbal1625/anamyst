@@ -88,6 +88,7 @@ export const config = {
     "/api/abandoned-checkout",
     "/api/reviews",
     "/api/reviews/:path*",
+    "/api/site-content/:path*",
   ],
 
 };

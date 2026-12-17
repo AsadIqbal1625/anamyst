@@ -1,3 +1,5 @@
+import { getSiteContent, paragraphs } from "../../lib/siteContent";
+
 export const metadata = {
   title: "About Anamyst | Affordable Luxury Fragrances from Lucknow",
   description:
@@ -7,7 +9,13 @@ export const metadata = {
   },
 };
 
-export default function AboutPage() {
+/* The text comes from admin → Site Content. Kept ready for an hour, and
+   refreshed straight away whenever it is saved. */
+export const revalidate = 3600;
+
+export default async function AboutPage() {
+
+  const about = await getSiteContent("about");
 
   return (
 
@@ -20,25 +28,24 @@ export default function AboutPage() {
 
         <div className="relative max-w-5xl mx-auto text-center">
 
-          <p className="uppercase tracking-[6px] text-gold text-xs mb-5">
-
-            Our Story
-
-          </p>
+          {about.heroEyebrow && (
+            <p className="uppercase tracking-[6px] text-gold text-xs mb-5">
+              {about.heroEyebrow}
+            </p>
+          )}
 
           <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-6">
-
-            About ANAMYST
-
+            {about.heroTitle}
           </h1>
 
-          <p className="text-gray-300 text-base md:text-xl max-w-3xl mx-auto leading-9">
-
-            ANAMYST is a premium fragrance brand crafted
-            to bring elegance, confidence, and identity
-            through scent.
-
-          </p>
+          {paragraphs(about.heroText).map((p, i) => (
+            <p
+              key={i}
+              className="text-gray-300 text-base md:text-xl max-w-3xl mx-auto leading-9 mb-4 last:mb-0"
+            >
+              {p}
+            </p>
+          ))}
 
         </div>
 
@@ -47,100 +54,83 @@ export default function AboutPage() {
       {/* CONTENT */}
       <section className="px-6 py-16">
 
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+        {about.sections.length > 0 && (
 
-          {/* VISION */}
-          <div className="bg-white/5 border border-white/10 rounded-[28px] p-10 hover:border-gold/40 transition duration-300">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
 
-            <p className="uppercase tracking-[4px] text-gold text-xs mb-4">
+            {about.sections.map((s, i) => (
 
-              Our Vision
+              <div
+                key={i}
+                className="bg-white/5 border border-white/10 rounded-[28px] p-10 hover:border-gold/40 transition duration-300"
+              >
 
-            </p>
+                {s.eyebrow && (
+                  <p className="uppercase tracking-[4px] text-gold text-xs mb-4">
+                    {s.eyebrow}
+                  </p>
+                )}
 
-            <h2 className="text-3xl font-bold mb-6">
+                {s.heading && (
+                  <h2 className="text-3xl font-bold mb-6">
+                    {s.heading}
+                  </h2>
+                )}
 
-              Fragrance Is Identity
+                {paragraphs(s.body).map((p, j) => (
+                  <p key={j} className="text-gray-300 leading-9 text-lg mb-5 last:mb-0">
+                    {p}
+                  </p>
+                ))}
 
-            </h2>
+                {s.points.length > 0 && (
 
-            <p className="text-gray-300 leading-9 text-lg">
+                  <div className={`space-y-5 ${s.body ? "mt-6" : ""}`}>
 
-              We believe fragrance is more than a scent —
-              it is personality, emotion, and presence.
-              Every ANAMYST perfume is designed to create
-              unforgettable impressions with luxurious,
-              long-lasting notes.
+                    {s.points.map((item, j) => (
 
-            </p>
+                      <div key={j} className="flex items-center gap-4">
 
-          </div>
+                        <span className="w-8 h-[1px] bg-gold shrink-0" />
 
-          {/* WHY ANAMYST */}
-          <div className="bg-white/5 border border-white/10 rounded-[28px] p-10 hover:border-gold/40 transition duration-300">
+                        <span className="text-gray-300 text-lg">
+                          {item}
+                        </span>
 
-            <p className="uppercase tracking-[4px] text-gold text-xs mb-4">
+                      </div>
 
-              Why ANAMYST
+                    ))}
 
-            </p>
+                  </div>
 
-            <h2 className="text-3xl font-bold mb-6">
+                )}
 
-              Crafted For Presence
+              </div>
 
-            </h2>
-
-            <div className="space-y-5">
-
-              {[
-                "Premium Luxury Fragrances",
-                "Long Lasting Performance",
-                "Inspired by Global Perfume Houses",
-                "Elegant Packaging & Identity",
-                "Fast & Secure Delivery",
-              ].map((item) => (
-
-                <div
-                  key={item}
-                  className="flex items-center gap-4"
-                >
-
-                  <span className="w-8 h-[1px] bg-gold" />
-
-                  <span className="text-gray-300 text-lg">
-
-                    {item}
-
-                  </span>
-
-                </div>
-
-              ))}
-
-            </div>
+            ))}
 
           </div>
 
-        </div>
+        )}
 
         {/* BRAND STATEMENT */}
-        <div className="max-w-4xl mx-auto text-center mt-20">
+        {about.quote && (
 
-          <p className="uppercase tracking-[6px] text-gold text-xs mb-6">
+          <div className="max-w-4xl mx-auto text-center mt-20">
 
-            ANAMYST
+            {about.quoteLabel && (
+              <p className="uppercase tracking-[6px] text-gold text-xs mb-6">
+                {about.quoteLabel}
+              </p>
+            )}
 
-          </p>
+            <p className="text-2xl md:text-3xl font-light leading-relaxed text-white/90">
+              &ldquo;{about.quote}&rdquo;
+            </p>
 
-          <p className="text-2xl md:text-3xl font-light leading-relaxed text-white/90">
+          </div>
 
-            &ldquo;Discover fragrances that define
-            your presence.&rdquo;
-
-          </p>
-
-        </div>
+        )}
 
       </section>
 

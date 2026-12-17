@@ -56,6 +56,11 @@ const menus = [
     icon: "⭐",
   },
   {
+    title: "Site Content",
+    href: "/admin/content",
+    icon: "📝",
+  },
+  {
     title: "Notices",
     href: "/admin/notices",
     icon: "📰",
