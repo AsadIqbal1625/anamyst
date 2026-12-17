@@ -47,10 +47,10 @@ async function getOfferSettings() {
 export const metadata = {
   metadataBase: new URL("https://www.anamyst.com"),
 
-  title: "Anamyst | Luxury Perfumes & Premium Fragrances India",
+  title: "Anamyst | Affordable Luxury Perfumes in India",
 
   description:
-    "Anamyst is an Indian luxury fragrance brand from Lucknow, offering long-lasting perfumes, attars, fresheners and gift sets.",
+    "Anamyst makes affordable luxury perfumes, attars and fresheners in Lucknow. Long-lasting premium fragrances, secure checkout and delivery across India.",
 
       verification: {
     other: {
@@ -58,9 +58,9 @@ export const metadata = {
     },
   },
   openGraph: {
-    title: "ANAMYST | Luxury Perfumes & Premium Fragrances India",
+    title: "Anamyst | Affordable Luxury Perfumes in India",
     description:
-      "Discover premium luxury perfumes by ANAMYST. Long-lasting fragrances crafted for elegance, sophistication, and everyday luxury.",
+      "Affordable luxury perfumes by Anamyst. Long-lasting premium fragrances for everyday wear, delivered across India.",
     url: "https://www.anamyst.com",
     siteName: "ANAMYST",
     images: [
@@ -68,7 +68,7 @@ export const metadata = {
         url: "/logo.jpeg",
         width: 1200,
         height: 630,
-        alt: "ANAMYST Luxury Fragrances",
+        alt: "Anamyst affordable luxury perfumes",
       },
     ],
     locale: "en_IN",
@@ -77,9 +77,9 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "ANAMYST | Luxury Perfumes & Premium Fragrances India",
+    title: "Anamyst | Affordable Luxury Perfumes in India",
     description:
-      "Discover premium luxury perfumes by ANAMYST.",
+      "Affordable luxury perfumes by Anamyst. Long-lasting premium fragrances, delivered across India.",
     images: ["/logo.jpeg"],
   },
 };
@@ -160,7 +160,8 @@ export default async function RootLayout({ children }) {
               url: "https://www.anamyst.com/",
               logo: "https://www.anamyst.com/logo.jpeg",
               description:
-                "Anamyst is an Indian luxury fragrance brand based in Lucknow, offering long-lasting perfumes, attars, fresheners and gift sets.",
+                "Anamyst is an Indian affordable luxury fragrance brand based in Lucknow, offering long-lasting premium perfumes, attars, fresheners and gift sets.",
+              slogan: "Affordable luxury, long-lasting fragrance",
               address: {
                 "@type": "PostalAddress",
                 addressLocality: "Lucknow",

@@ -17,9 +17,11 @@ export async function generateMetadata({ params }) {
     .replace(/-/g, " ")
     .replace(/\b\w/g, (char) => char.toUpperCase());
 
+  const lower = categoryName.toLowerCase();
+
   return {
-    title: `${categoryName} | ANAMYST Luxury Fragrances`,
-    description: `Explore the ${categoryName} collection by ANAMYST. Discover premium luxury fragrances crafted for elegance and sophistication.`,
+    title: `Affordable Luxury ${categoryName} | Long Lasting | Anamyst`,
+    description: `Shop Anamyst ${lower}: affordable luxury ${lower} made with premium fragrance oils for long-lasting wear. Secure checkout and delivery across India.`,
     alternates: {
       canonical: `https://www.anamyst.com/shop/${category}`,
     },

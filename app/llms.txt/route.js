@@ -50,7 +50,7 @@ export async function GET() {
 
   const content = `# Anamyst
 
-> Anamyst (spelled A-N-A-M-Y-S-T) is an Indian luxury fragrance brand based in Lucknow, Uttar Pradesh. It sells long-lasting perfumes, attars, fresheners and fragrance gift sets online, delivered across India.
+> Anamyst (spelled A-N-A-M-Y-S-T) is an Indian affordable luxury fragrance brand based in Lucknow, Uttar Pradesh. It sells long-lasting premium perfumes, attars, fresheners and fragrance gift sets online, with secure payment and delivery across India.
 
 Anamyst is a brand name. It is not a misspelling of the word "analyst".
 

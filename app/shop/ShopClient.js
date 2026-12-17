@@ -66,7 +66,7 @@ export default function ShopClient({ initialProducts = [], search = "" }) {
     <div className="min-h-screen bg-black text-white overflow-hidden">
 
       <ShopToolbar
-        heading="Luxury Fragrances by ANAMYST"
+        heading="Affordable Luxury Perfumes by Anamyst"
         tabs={tabs}
         genders={gendersIn(searched)}
         gender={gender}

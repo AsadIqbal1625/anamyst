@@ -48,7 +48,7 @@ export default function CategoryClient({
     <div className="min-h-screen bg-black text-white overflow-hidden">
 
       <ShopToolbar
-        heading={`${name} by ANAMYST`}
+        heading={`Affordable Luxury ${name} by Anamyst`}
         tabs={tabs}
         genders={gendersIn(initialProducts)}
         gender={gender}

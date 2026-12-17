@@ -7,9 +7,9 @@ import ShopClient, { ShopWithSearch } from "./ShopClient";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Shop Luxury Perfumes | ANAMYST",
+  title: "Shop Affordable Luxury Perfumes & Attars | Anamyst",
   description:
-    "Browse ANAMYST luxury perfumes, attars, fresheners, premium gifts, and fragrance collections.",
+    "Browse Anamyst affordable luxury perfumes, attars and fresheners. Long-lasting premium fragrances for men and women, delivered across India.",
   alternates: {
     canonical: "https://www.anamyst.com/shop",
   },

@@ -43,15 +43,16 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title: `${product.name} | Luxury Perfume | ANAMYST`,
+    /* the price in the title helps shoppers comparing in search results */
+    title: `${product.name} – ₹${product.price} | Anamyst`,
     description:
       product.description?.substring(0, 160) ||
-      "Discover premium luxury fragrances by ANAMYST.",
+      `${product.name} by Anamyst: an affordable luxury fragrance made with premium oils for long-lasting wear.`,
     openGraph: {
-      title: `${product.name} | ANAMYST`,
+      title: `${product.name} – ₹${product.price} | Anamyst`,
       description:
         product.description?.substring(0, 160) ||
-        "Luxury fragrance collection.",
+        "Affordable luxury fragrance by Anamyst.",
       images: [
         {
           url: product.image,

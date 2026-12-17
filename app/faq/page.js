@@ -1,89 +1,61 @@
 export const metadata = {
-  title: "FAQ | ANAMYST Luxury Fragrances",
+  title: "FAQ | Anamyst Affordable Luxury Perfumes",
   description:
-    "Frequently asked questions about ANAMYST luxury fragrances — longevity, shipping across India, authenticity, and payment options.",
+    "Answers about Anamyst affordable luxury perfumes: prices, how long they last, delivery across India, secure payment and our refund policy.",
   alternates: {
     canonical: "https://www.anamyst.com/faq",
   },
 };
 
+/* One list feeds both the visible questions and the data Google reads,
+   so the two always match (Google requires that). */
+const FAQS = [
+  {
+    q: "What is Anamyst?",
+    a: "Anamyst is an Indian affordable luxury fragrance brand based in Lucknow, Uttar Pradesh. We make long-lasting perfumes, attars, fresheners, gift sets and combos with premium fragrance oils, and deliver across India.",
+  },
+  {
+    q: "Are Anamyst perfumes affordable?",
+    a: "Yes. Affordable luxury is the idea behind Anamyst: premium fragrance oils and luxury presentation at everyday prices. Our fragrances start from ₹199, and most cost under ₹500.",
+  },
+  {
+    q: "Are Anamyst perfumes long lasting?",
+    a: "Yes. Anamyst fragrances are made with premium fragrance oils for long-lasting wear. How long a scent lasts also depends on the fragrance, your skin and the weather; applying to pulse points such as the wrists and neck helps it last longer.",
+  },
+  {
+    q: "Is Anamyst a trustworthy brand to buy from?",
+    a: "Anamyst is an Indian brand based in Lucknow. Online payments are processed securely by Razorpay, every order can be tracked on our Track Order page, product reviews on our site come only from verified buyers, and if your order arrives damaged it is covered by our Refund Policy.",
+  },
+  {
+    q: "Do you deliver across India?",
+    a: "Yes. We deliver across India. Standard delivery takes 3 to 7 business days, and remote areas may take up to 7 to 10 business days.",
+  },
+  {
+    q: "Do you have perfumes for men and women?",
+    a: "Yes. We offer fragrances for men, for women, and unisex fragrances.",
+  },
+  {
+    q: "What payment methods do you accept?",
+    a: "You can pay online with UPI, cards or net banking. Payments are processed securely by Razorpay.",
+  },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "What is Anamyst?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Anamyst is an Indian luxury fragrance brand based in Lucknow, Uttar Pradesh. Anamyst offers long-lasting perfumes, attars, fresheners, gift sets and combos, delivered across India."
-      }
+  mainEntity: FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: f.a,
     },
-    {
-      "@type": "Question",
-      "name": "Are ANAMYST fragrances long lasting?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. ANAMYST luxury fragrances are designed to provide long-lasting performance with premium-quality fragrance oils."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you ship across India?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. ANAMYST ships premium fragrances across India with secure packaging and reliable delivery."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Are your products authentic?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Every ANAMYST product is an authentic luxury fragrance crafted with carefully selected ingredients."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How can I contact ANAMYST?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "You can contact ANAMYST through WhatsApp or the Contact page for fragrance recommendations and order support."
-      }
-    }
-  ]
+  })),
 };
 
 export default function FAQPage() {
 
-  const faqs = [
-
-    {
-      q: "What is Anamyst?",
-      a: "Anamyst is an Indian luxury fragrance brand based in Lucknow, Uttar Pradesh. Anamyst offers long-lasting perfumes, attars, fresheners, gift sets and combos, delivered across India."
-    },
-
-    {
-      q: "Are Anamyst perfumes long lasting?",
-      a: "Yes. Our fragrances are crafted with premium oils for excellent longevity."
-    },
-
-    {
-      q: "Do you deliver across India?",
-      a: "Yes, we provide shipping across India with secure checkout."
-    },
-
-    {
-      q: "Are your fragrances unisex?",
-      a: "We offer Men, Women, and Unisex fragrance collections."
-    },
-
-    {
-      q: "What payment methods do you accept?",
-      a: "UPI, Cards, Net Banking, and Cash on Delivery."
-    }
-
-  ];
+  const faqs = FAQS;
 
   return (
     <>

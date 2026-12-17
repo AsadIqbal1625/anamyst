@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "About Us | ANAMYST Luxury Fragrances",
+  title: "About Anamyst | Affordable Luxury Fragrances from Lucknow",
   description:
-    "ANAMYST is a premium fragrance brand crafted to bring elegance, confidence, and identity through scent. Discover our story.",
+    "Anamyst is an affordable luxury fragrance brand from Lucknow, making long-lasting premium perfumes and attars that more people can enjoy every day. Discover our story.",
   alternates: {
     canonical: "https://www.anamyst.com/about",
   },
