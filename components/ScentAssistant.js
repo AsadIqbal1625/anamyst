@@ -69,7 +69,7 @@ export default function ScentAssistant() {
 
       {!open && (
 
-        <div className="theme-dark fixed bottom-6 left-4 md:left-auto md:right-6 md:bottom-24 z-[9998] flex flex-col items-start md:items-end gap-3">
+        <div className="theme-dark fixed bottom-6 left-4 md:left-6 z-[9998] flex flex-col items-start gap-3">
 
           {invite && (
 
@@ -100,10 +100,11 @@ export default function ScentAssistant() {
           <button
             type="button"
             onClick={openChat}
-            className="h-14 px-5 rounded-full bg-black border border-gold/50 hover:border-gold text-gold text-xs uppercase tracking-[0.15em] shadow-2xl flex items-center gap-2 transition-colors"
+            aria-label="Find my scent"
+            className="group h-14 min-w-14 px-4 justify-center rounded-full bg-black border border-gold/50 hover:border-gold text-gold text-xs uppercase tracking-[0.15em] shadow-2xl flex items-center transition-colors"
           >
-            <span aria-hidden="true">✦</span>
-            Find my scent
+            <span aria-hidden="true" className="text-xl">✦</span>
+            <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 md:group-hover:max-w-40 md:group-hover:ml-2">Find my scent</span>
           </button>
 
         </div>

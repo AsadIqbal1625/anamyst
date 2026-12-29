@@ -913,11 +913,11 @@ export default function CheckoutPage() {
         strategy="lazyOnload"
       />
 
-      <div className="min-h-screen bg-black text-white">
+      <div className="page-glow glow-gold min-h-[50vh] bg-black text-white">
 
         {/* HERO */}
 
-        <section className="px-6 py-10">
+        <section className="px-6 py-6">
 
           <div className="max-w-6xl mx-auto text-center">
 
@@ -945,13 +945,13 @@ export default function CheckoutPage() {
 
         {/* MAIN */}
 
-        <section className="px-4 md:px-6 pb-16">
+        <section className="px-4 md:px-6 pb-7">
 
           <div className="max-w-7xl mx-auto bg-surface-deep rounded-[32px] overflow-hidden grid lg:grid-cols-3">
 
             {/* LEFT */}
 
-            <div className="lg:col-span-2 p-6 md:p-10 border-b lg:border-b-0 lg:border-r border-white/10">
+            <div className="lg:col-span-2 p-6 md:p-6 border-b lg:border-b-0 lg:border-r border-white/10">
 
               <h2 className="text-3xl font-bold mb-8">
 
@@ -1216,7 +1216,7 @@ export default function CheckoutPage() {
               )}
 
               {/* PAYMENT */}
-              <div className="mt-10">
+              <div className="mt-6">
 
                 <h3 className="text-xl font-bold mb-4">
 

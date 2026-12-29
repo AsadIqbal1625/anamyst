@@ -169,7 +169,7 @@ export default function Navbar({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
 
           {/* TOP */}
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-3">
 
             {/* LEFT */}
             <div className="flex items-center gap-3">
@@ -202,18 +202,18 @@ export default function Navbar({
                   className="rounded-lg object-cover"
                 />
 
-                <h1 className="text-white">
+                <span className="text-white">
 
-                  <BrandWordmark className="h-6 sm:h-8 w-auto" />
+                  <BrandWordmark className="h-6 sm:h-7 w-auto" />
 
-                </h1>
+                </span>
 
               </Link>
 
             </div>
 
             {/* DESKTOP MENU */}
-            <div className="hidden lg:flex items-center gap-6 text-white text-sm uppercase font-medium">
+            <div className="hidden lg:flex items-center gap-6 text-white text-[0.97rem]">
 
               {/* HOME */}
               <Link
@@ -230,7 +230,7 @@ export default function Navbar({
 
                 <button className="flex items-center gap-2 hover:text-gold transition duration-300">
 
-                  COLLECTIONS
+                  Collections
 
                   <span className="text-xs">
 
@@ -295,7 +295,7 @@ export default function Navbar({
 
                           <div>
 
-                            <p className="text-white text-sm tracking-[3px] uppercase font-medium group-hover/item:text-gold transition duration-300">
+                            <p className="text-white text-base group-hover/item:text-gold transition duration-300">
 
                               {item.name}
 
@@ -399,40 +399,23 @@ export default function Navbar({
 
             </div>
 
+            {/* SEARCH: beside the menu when there is room, else its own row */}
+            <input
+              type="search"
+              placeholder="Search perfumes"
+              aria-label="Search perfumes"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  router.push(`/shop?search=${encodeURIComponent(search)}`);
+                }
+              }}
+              className="order-last w-full min-[1200px]:order-none min-[1200px]:w-44 px-5 py-2.5 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/70 outline-none focus:border-gold transition"
+            />
+
             {/* DARK / LIGHT SWITCH (every screen size) */}
             <ThemeToggle />
-
-          </div>
-
-          {/* SEARCH */}
-          <div className="mt-4">
-
-            <input
-              type="text"
-              placeholder="Search luxury collections..."
-              value={search}
-              onChange={(e) =>
-                setSearch(
-                  e.target.value
-                )
-              }
-              onKeyDown={(e) => {
-
-                if (
-                  e.key === "Enter"
-                ) {
-
-                  router.push(
-
-                    `/shop?search=${encodeURIComponent(search)}`
-
-                  );
-
-                }
-
-              }}
-              className="w-full px-5 py-4 rounded-full bg-white/10 border border-gold text-white placeholder:text-gray-300 outline-none focus:border-gold transition"
-            />
 
           </div>
 

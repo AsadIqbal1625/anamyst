@@ -25,9 +25,9 @@ export default function NoticesPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white px-4 py-16">
+    <div className="page-glow glow-coral min-h-[50vh] bg-black text-white px-4 py-7">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
+        <div className="text-center mb-7">
           <p className="uppercase tracking-[6px] text-gold text-xs mb-5">
             New Launches
           </p>

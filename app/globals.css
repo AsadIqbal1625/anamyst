@@ -120,7 +120,7 @@ select:-webkit-autofill {
 
 /* the one highlighted word in a headline */
 .accent {
-  font-family: var(--font-accent), Georgia, serif;
+  font-family: var(--display), Didot, serif;
   font-style: italic;
   font-size: 1.08em;
   color: var(--color-gold);
@@ -717,4 +717,98 @@ select:-webkit-autofill {
   .accent-shimmer {
     animation: none;
   }
+}
+
+/* ===== STORE STYLE =====
+   Everything customers see (not admin): high-contrast serif headlines,
+   clean text, gold buttons, and pages lit in a fragrance's colour. */
+
+@property --glow { syntax: "<color>"; inherits: true; initial-value: #8a6d1f; }
+@property --deep { syntax: "<color>"; inherits: true; initial-value: #120d03; }
+
+.storefront { font-family: var(--text), Arial, sans-serif; }
+
+.storefront h1,
+.storefront h2:not(.text-lg, .text-base),
+.storefront h3:is(.text-2xl, .text-3xl) {
+  font-family: var(--display), Didot, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+:root .storefront :is(a, button).bg-gold {
+  background-image: linear-gradient(110deg, #c19b2e, #f0d168 48%, #c79f31);
+  color: #17120a;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+:root .storefront :is(a, button).bg-gold:hover { filter: brightness(1.08); }
+
+/* a page top on the 3D stage's lighting; dark in both themes */
+.page-stage {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 95% at 50% 25%, var(--glow), transparent 75%),
+    var(--deep);
+}
+
+/* page tops (not the homepage's dark panels) melt into the page below */
+.page-stage:not(.theme-dark) {
+  background:
+    linear-gradient(to bottom, transparent 45%, var(--background)),
+    radial-gradient(ellipse 65% 95% at 50% 20%, var(--glow), transparent 78%),
+    linear-gradient(var(--deep), var(--deep));
+}
+
+/* light theme: a soft tint of the same colour on ivory, no dark band */
+:root[data-theme="light"] .page-stage:not(.theme-dark) {
+  background:
+    linear-gradient(to bottom, transparent 35%, var(--background)),
+    radial-gradient(
+      ellipse 75% 110% at 50% 0,
+      color-mix(in srgb, var(--glow) 34%, var(--background)),
+      var(--background) 80%
+    );
+}
+
+/* a softer wash of the same light, for working pages; follows the theme */
+.page-glow {
+  background-image: radial-gradient(
+    ellipse 90% 34rem at 50% 0,
+    color-mix(in srgb, var(--glow) 50%, transparent),
+    transparent
+  );
+}
+
+:root[data-theme="light"] .page-glow {
+  background-image: radial-gradient(
+    ellipse 90% 34rem at 50% 0,
+    color-mix(in srgb, var(--glow) 24%, transparent),
+    transparent
+  );
+}
+
+.glow-rose { --glow: #a23c67; --deep: #1f0a19; }
+.glow-blue { --glow: #3f71a8; --deep: #081728; }
+.glow-amber { --glow: #a5601f; --deep: #241103; }
+.glow-gold { --glow: #7d611a; --deep: #171002; }
+.glow-coral { --glow: #b03c38; --deep: #26060a; }
+.glow-green { --glow: #2f6b52; --deep: #06120d; }
+
+/* a coloured section as a rounded panel, set in from the screen's edges */
+.panel {
+  margin: 0 0.75rem 0.75rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+/* leans toward the mouse (see TiltCards) */
+.tilt {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.25s ease-out, border-color 0.3s ease;
 }

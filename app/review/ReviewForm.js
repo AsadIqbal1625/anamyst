@@ -141,7 +141,7 @@ export default function ReviewForm() {
 
   return (
 
-    <main className="min-h-[70vh] bg-black text-white px-6 py-16 lg:py-24">
+    <main className="page-glow glow-rose min-h-[50vh] bg-black text-white px-6 py-7 lg:py-9">
 
       <div className="max-w-2xl mx-auto">
 
@@ -154,7 +154,7 @@ export default function ReviewForm() {
           Write a Review
         </h1>
 
-        <p className="text-white/60 font-light leading-relaxed mb-10">
+        <p className="text-white/60 font-light leading-relaxed mb-6">
           Reviews come only from customers whose order has been delivered.
           Enter your Order ID and the phone number you ordered with.
         </p>

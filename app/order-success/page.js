@@ -10,11 +10,11 @@ function SuccessContent({ orderId }) {
 
   return (
 
-    <div className="min-h-screen bg-black text-white">
+    <div className="page-glow glow-green min-h-screen bg-black text-white">
 
-      <div className="flex items-center justify-center px-6 py-24">
+      <div className="flex items-center justify-center px-6 py-9">
 
-        <div className="bg-surface-deep border border-gold/20 rounded-3xl p-12 max-w-lg w-full text-center shadow-2xl">
+        <div className="bg-surface-deep border border-gold/20 rounded-3xl p-7 max-w-lg w-full text-center shadow-2xl">
 
           <div className="w-20 h-20 bg-green-500 rounded-2xl flex items-center justify-center mx-auto mb-8 text-5xl">
 
@@ -28,13 +28,13 @@ function SuccessContent({ orderId }) {
 
           </h1>
 
-          <p className="text-gray-400 mb-10">
+          <p className="text-gray-400 mb-6">
 
             Thank you for shopping with ANAMYST.
 
           </p>
 
-          <div className="bg-black border border-gold/20 rounded-2xl p-6 mb-10">
+          <div className="bg-black border border-gold/20 rounded-2xl p-6 mb-6">
 
             <p className="text-gold text-lg mb-2">
 

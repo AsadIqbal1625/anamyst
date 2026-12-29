@@ -15,9 +15,9 @@ export default function Footer() {
 
     <footer className="bg-black border-t border-gold/20 text-white">
 
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="max-w-7xl mx-auto px-6 py-7">
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-7">
 
           {/* BRAND */}
           <div>
@@ -28,7 +28,7 @@ export default function Footer() {
 
             </h2>
 
-            <p className="text-gray-400 leading-8 text-sm">
+            <p className="text-gray-400 leading-7 text-sm">
 
               Premium luxury fragrances
               crafted for elegance,
@@ -240,7 +240,7 @@ export default function Footer() {
         </div>
 
         {/* BOTTOM */}
-        <div className="border-t border-white/10 mt-14 pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-sm text-gray-500">
+        <div className="border-t border-white/10 mt-7 pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-sm text-gray-500">
 
           <p>
 

@@ -307,7 +307,7 @@ export default function ScentAssistantChat({ open, onClose }) {
     <div
       role="dialog"
       aria-label="Scent assistant"
-      className="fixed inset-x-0 bottom-0 h-[85dvh] sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] sm:h-[640px] sm:max-h-[85dvh] z-[9999] flex flex-col bg-black text-white border border-gold/40 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden"
+      className="fixed inset-x-0 bottom-0 h-[85dvh] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:w-[400px] sm:h-[640px] sm:max-h-[85dvh] z-[9999] flex flex-col bg-black text-white border border-gold/40 rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden"
     >
 
       {/* HEADER */}

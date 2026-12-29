@@ -8,6 +8,7 @@ import Tracker from "@/components/Tracker";
 import { Toaster } from "react-hot-toast";
 import WelcomeOfferPopup from "../WelcomeOfferPopup";
 import ScentAssistant from "../ScentAssistant";
+import TiltCards from "../TiltCards";
 
 const toasterProps = {
   position: "bottom-center",
@@ -51,11 +52,15 @@ export default function SiteShell({
 
   return (
 
-    <>
+    /* "storefront" switches on the store's lettering and buttons
+       (globals.css); admin keeps its own */
+    <div className="storefront contents">
 
       <Toaster {...toasterProps} />
 
       <Tracker />
+
+      <TiltCards />
       
       {/* one-time welcome offer after the first add to cart */}
       <WelcomeOfferPopup />
@@ -111,7 +116,7 @@ export default function SiteShell({
       {/* guided shopping assistant */}
       <ScentAssistant />
 
-    </>
+    </div>
 
   );
 

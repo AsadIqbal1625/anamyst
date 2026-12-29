@@ -24,9 +24,9 @@ export default function LatestNotices() {
   if (!notices.length) return null;
 
   return (
-    <section className="px-6 lg:px-10 py-24 lg:py-32 border-t border-white/10">
+    <section className="px-6 lg:px-10 py-7 lg:py-9">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-14">
+        <div className="mb-7">
           <p className="flex items-center gap-4 uppercase tracking-[0.35em] text-gold text-[11px] mb-6">
             <span className="w-8 h-px bg-gold" />
             New Launches
@@ -75,7 +75,7 @@ export default function LatestNotices() {
           ))}
         </div>
 
-        <div className="mt-12">
+        <div className="mt-6">
           <Link
             href="/notices"
             className="inline-block border border-white/30 hover:border-gold hover:text-gold px-8 py-4 text-sm uppercase tracking-[0.2em] transition-colors duration-300"

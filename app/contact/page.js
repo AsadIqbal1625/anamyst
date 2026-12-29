@@ -2,12 +2,10 @@ export default function ContactPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-blue relative px-6 py-7">
 
         <div className="relative max-w-5xl mx-auto text-center">
 
@@ -23,7 +21,7 @@ export default function ContactPage() {
 
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
 
             Whether you need fragrance recommendations,
             order assistance, or luxury gifting support,
@@ -36,12 +34,12 @@ export default function ContactPage() {
       </section>
 
       {/* CONTACT CARDS */}
-      <section className="px-6 py-12">
+      <section className="px-6 py-6">
 
         <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-6">
 
           {/* EMAIL */}
-          <div className="group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
+          <div className="tilt group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
 
             <div className="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center mb-6">
 
@@ -76,7 +74,7 @@ export default function ContactPage() {
           </div>
 
           {/* PHONE */}
-          <div className="group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
+          <div className="tilt group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
 
             <div className="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center mb-6">
 
@@ -111,7 +109,7 @@ export default function ContactPage() {
           </div>
 
           {/* INSTAGRAM */}
-          <div className="group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
+          <div className="tilt group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
 
             <div className="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center mb-6">
 
@@ -146,7 +144,7 @@ export default function ContactPage() {
           </div>
 
           {/* ADDRESS */}
-          <div className="group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
+          <div className="tilt group bg-white/5 border border-white/10 backdrop-blur-xl rounded-[28px] p-7 hover:border-gold/50 transition duration-500">
 
             <div className="w-14 h-14 rounded-2xl bg-gold/10 flex items-center justify-center mb-6">
 
@@ -164,7 +162,7 @@ export default function ContactPage() {
 
             </h2>
 
-            <p className="text-gold text-lg leading-9">
+            <p className="text-gold text-lg leading-7">
 
               ANAMYST Attars & Perfumes
               <br />
@@ -181,9 +179,9 @@ export default function ContactPage() {
       </section>
 
       {/* CTA */}
-      <section className="px-6 pb-14">
+      <section className="px-6 pb-7">
 
-        <div className="max-w-4xl mx-auto bg-gradient-to-r from-gold/20 to-transparent border border-gold/20 rounded-[36px] p-8 md:p-10 text-center">
+        <div className="max-w-4xl mx-auto bg-gradient-to-r from-gold/20 to-transparent border border-gold/20 rounded-[36px] p-8 md:p-6 text-center">
 
           <h2 className="text-3xl md:text-4xl font-bold mb-5">
 
@@ -191,7 +189,7 @@ export default function ContactPage() {
 
           </h2>
 
-          <p className="text-gray-300 text-base leading-8 max-w-2xl mx-auto">
+          <p className="text-gray-300 text-base leading-7 max-w-2xl mx-auto">
 
             ANAMYST is crafted for individuals
             who appreciate elegance,

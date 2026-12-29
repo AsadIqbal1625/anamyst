@@ -13,12 +13,12 @@ export default function ProductReviews({ reviews, stats }) {
 
     <section
       id="reviews"
-      className="px-6 py-16 md:py-20 border-t border-white/10 scroll-mt-28"
+      className="px-6 py-7 md:py-9 border-t border-white/10 scroll-mt-28"
     >
 
       <div className="max-w-4xl mx-auto">
 
-        <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-6">
 
           <div>
 

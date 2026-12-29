@@ -2,12 +2,10 @@ export default function TermsPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-gold relative px-6 py-7">
 
         <div className="relative max-w-5xl mx-auto text-center">
 
@@ -23,7 +21,7 @@ export default function TermsPage() {
 
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
 
             Please read these terms carefully
             before using ANAMYST services.
@@ -35,7 +33,7 @@ export default function TermsPage() {
       </section>
 
       {/* CONTENT */}
-      <section className="px-6 py-12">
+      <section className="px-6 py-6">
 
         <div className="max-w-4xl mx-auto space-y-8">
 
@@ -48,7 +46,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               By accessing or using ANAMYST,
               you agree to comply with these
@@ -68,7 +66,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               We strive to ensure all product
               descriptions, pricing, and images
@@ -89,7 +87,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               All prices are listed in INR.
               Payments are processed securely
@@ -108,7 +106,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Delivery timelines may vary
               depending on customer location
@@ -129,7 +127,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               All branding, logos, designs,
               and website content are the
@@ -149,7 +147,7 @@ export default function TermsPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               For questions regarding these
               terms, contact us at:

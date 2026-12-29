@@ -23,9 +23,9 @@ export default function Testimonials() {
   if (!testimonials.length) return null;
 
   return (
-    <section className="px-6 lg:px-10 py-24 lg:py-32 border-t border-white/10">
+    <section className="px-6 lg:px-10 py-7 lg:py-9">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-14">
+        <div className="mb-7">
           <p className="flex items-center gap-4 uppercase tracking-[0.35em] text-gold text-[11px] mb-6">
             <span className="w-8 h-px bg-gold" />
             What Our Customers Say
@@ -47,7 +47,7 @@ export default function Testimonials() {
                 {"☆".repeat(5 - t.rating)}
               </p>
 
-              <p className="text-white/70 text-lg font-light leading-8 mb-6">&ldquo;{t.quote}&rdquo;</p>
+              <p className="text-white/70 text-lg font-light leading-7 mb-6">&ldquo;{t.quote}&rdquo;</p>
 
               <div className="flex items-center gap-4">
                 {t.image ? (

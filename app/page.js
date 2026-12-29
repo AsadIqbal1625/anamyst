@@ -25,10 +25,11 @@ export const metadata = {
 
 import Image from "next/image";
 import Link from "next/link";
-import { Cormorant_Garamond, Jost } from "next/font/google";
-import BrandWordmark from "../components/BrandWordmark";
+import LazyVideo from "../components/home/LazyVideo";
+import ScentRing from "../components/ScentRing";
+import { buildWorlds } from "../lib/scentWorlds";
 import RevealOnScroll from "../components/RevealOnScroll";
-import ScentRail from "../components/ScentRail";
+import HomeExperience from "../components/home/HomeExperience";
 import SpotlightCards from "../components/SpotlightCards";
 import Testimonials from "../components/Testimonials";
 import LatestNotices from "../components/LatestNotices";
@@ -36,22 +37,6 @@ import OccasionBanner from "../components/OccasionBanner";
 import { connectDB } from "../lib/mongodb";
 import Setting from "../models/Setting";
 import Product from "../models/Product";
-
-/* Geometric, like the wordmark. "optional" never swaps the font in late,
-   which keeps the layout-shift score at 0 on slow connections. */
-const displayFont = Jost({
-  subsets: ["latin"],
-  display: "optional",
-});
-
-/* Italic serif for the one highlighted word in each headline */
-const accentFont = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: "500",
-  style: "italic",
-  display: "optional",
-  variable: "--font-accent",
-});
 
 /* Read the campaign server-side (same approach as the promo coupon in
    layout.js) so the page knows on first paint whether the banner is
@@ -133,9 +118,7 @@ const COLLECTIONS = [
 ];
 
 /* A tile only appears once its collection has something to sell, so
-   adding the first attar makes that tile show up on its own. Featured
-   scents lead with best sellers and show each fragrance once, not its
-   20ml and 50ml sizes side by side. */
+   adding the first attar makes that tile show up on its own. */
 
 async function getShowcase() {
 
@@ -145,8 +128,10 @@ async function getShowcase() {
 
     const products = await Product.find(
       {},
-      "name category price oldPrice image tag stock"
-    ).lean();
+      "name category price oldPrice image tag badge stock rating reviews notesTags topNotes heartNotes baseNotes genderCategory"
+    )
+      .sort({ createdAt: -1 })
+      .lean();
 
     const collections = COLLECTIONS.map((c) => ({
       ...c,
@@ -155,28 +140,14 @@ async function getShowcase() {
       )?.image,
     })).filter((c) => c.image);
 
-    const seen = new Set();
-
-    const featured = products
-      .filter((p) => p.stock > 0 && p.image)
-      .sort(
-        (a, b) =>
-          Number(b.tag === "Best Seller") -
-          Number(a.tag === "Best Seller")
-      )
-      .filter((p) => {
-        const base = p.name.split("-")[0].trim().toLowerCase();
-        if (seen.has(base)) return false;
-        seen.add(base);
-        return true;
-      })
-      .slice(0, 8);
-
-    return { collections, featured };
+    return {
+      collections,
+      products: JSON.parse(JSON.stringify(products)),
+    };
 
   } catch {
 
-    return { collections: [], featured: [] };
+    return { collections: [], products: [] };
 
   }
 
@@ -243,151 +214,45 @@ function SectionLabel({ children }) {
 
 }
 
-const COLLECTION_SPANS = [
-  "md:col-span-7",
-  "md:col-span-5",
-  "md:col-span-4",
-  "md:col-span-4",
-  "md:col-span-4",
-];
-
 export default async function Home() {
 
-  const [campaignData, { collections, featured }] = await Promise.all([
+  const [campaignData, { collections, products }] = await Promise.all([
     getCampaignData(),
     getShowcase(),
   ]);
 
-  const hasCampaign = Boolean(campaignData);
+  const prices = products.filter((p) => p.stock > 0).map((p) => p.price);
+  /* the ring of perfumes: each once, opening its larger bottle */
+  const scents = buildWorlds(products).map((w) => ({
+    name: w.name,
+    image: w.image,
+    href: `/product/${w.sizes[w.sizes.length - 1]._id}`,
+  }));
 
-  /* lowest price among the featured scents, for the "priced from" line */
-  const priceFrom = featured.length
-    ? Math.min(...featured.map((p) => Number(p.price) || Infinity))
-    : 0;
+  /* the 20ml Alchemy Paris photo shows the box as well as the bottle */
+  const boxPhoto = (
+    products.find((p) => /alchemy paris.*20ml/i.test(p.name)) || products[0]
+  )?.image;
+
+  const priceFrom = prices.length ? Math.min(...prices) : 0;
 
   return (
 
     <main
-      className={`${displayFont.className} ${accentFont.variable} w-full bg-black overflow-hidden text-white`}
+      className="w-full bg-black overflow-hidden text-white"
     >
 
       <RevealOnScroll />
 
       <SpotlightCards />
 
-      {/* OCCASION CAMPAIGN BANNER (spend more, save more) —
-          above the hero so it's visible without scrolling */}
-      <OccasionBanner initialSettings={campaignData} />
-
-      {/* ================= HERO =================
-          One video element for every screen size: full-bleed behind the
-          text on phones, a framed panel on desktop. */}
-      <section
-        className={`theme-dark-mobile relative isolate flex overflow-hidden ${
-          hasCampaign
-            ? "min-h-[62vh] lg:min-h-[74vh]"
-            : "min-h-[100dvh] lg:min-h-[92vh]"
-        }`}
-      >
-
-        <div className="hero-glow glow-breathe absolute inset-0 -z-20 hidden lg:block" />
-
-        <div className="hero-grid absolute inset-0 -z-20 hidden lg:block" />
-
-        <div className="flex flex-col justify-end lg:justify-center w-full max-w-7xl mx-auto px-6 lg:px-10 pb-14 pt-16 lg:py-16 lg:relative">
-
-          {/* VIDEO */}
-          <div className="hero-video absolute inset-0 -z-10 overflow-hidden lg:inset-y-10 lg:left-auto lg:right-10 lg:aspect-[4/5]">
-
-            <video
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              poster="/perfume-poster.jpg"
-              className="w-full h-full object-cover"
-            >
-              <source
-                src="/perfume.mp4"
-                type="video/mp4"
-              />
-            </video>
-
-            {/* PHONE: keeps the text readable over the video */}
-            <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/30 to-black lg:hidden" />
-
-            {/* DESKTOP: viewfinder corners and a hairline frame */}
-            <div className="absolute inset-0 border border-gold/20 hidden lg:block" />
-
-            {["top-0 left-0 border-t border-l", "top-0 right-0 border-t border-r", "bottom-0 left-0 border-b border-l", "bottom-0 right-0 border-b border-r"].map(
-              (corner) => (
-                <span
-                  key={corner}
-                  className={`absolute w-6 h-6 border-gold hidden lg:block ${corner}`}
-                />
-              )
-            )}
-
-          </div>
-
-          {/* BRAND */}
-          <div className="lg:max-w-[50%]">
-
-            <p className="hero-rise uppercase tracking-[0.35em] text-gold text-[11px] lg:text-xs mb-6 lg:mb-8">
-
-              Luxury Fragrance House
-
-            </p>
-
-            <h1 className="text-white">
-
-              <BrandWordmark draw className="w-full max-w-[560px] h-auto" />
-
-            </h1>
-
-            <p
-              className="text-white/80 text-xl lg:text-2xl font-light mt-6 lg:mt-8 max-w-md leading-relaxed"
-            >
-
-              Discover fragrances that define your{" "}
-              <span className="accent">presence</span>
-
-            </p>
-
-            <div
-              className="hero-rise flex flex-wrap gap-3 mt-8 lg:mt-10"
-              style={{ "--d": "400ms" }}
-            >
-
-              <Link
-                href="/shop"
-                className="btn-gold bg-gold hover:bg-gold-bright text-black px-8 py-4 text-sm uppercase tracking-[0.2em] font-medium transition-colors duration-300"
-              >
-                Explore Collection
-              </Link>
-
-              {featured.length > 0 && (
-
-                <Link
-                  href="#signature"
-                  className="border border-white/30 hover:border-gold hover:text-gold text-white px-8 py-4 text-sm uppercase tracking-[0.2em] transition-colors duration-300"
-                >
-                  Signature Scents
-                </Link>
-
-              )}
-
-            </div>
-
-          </div>
-
-        </div>
-
-      </section>
-
-      {/* RIBBON — doubled so the scroll loops without a visible jump */}
-      <div className="border-y border-white/10 py-4 overflow-hidden">
+      {/* 3D bottle, promises, ribbon, festive banner, collections, store and
+          scent finder, in that order */}
+      <HomeExperience
+        products={products}
+        banner={<OccasionBanner initialSettings={campaignData} />}
+        ribbon={
+          <div className="border-b border-white/10 py-4 overflow-hidden">
 
         <div className="ribbon flex w-max">
 
@@ -403,7 +268,7 @@ export default async function Home() {
 
                 <span
                   key={i}
-                  className="flex items-center gap-10 pr-10 uppercase tracking-[0.3em] text-[11px] text-white/50 whitespace-nowrap"
+                  className="flex items-center gap-7 pr-10 uppercase tracking-[0.3em] text-[11px] text-white/50 whitespace-nowrap"
                 >
 
                   {item}
@@ -421,15 +286,15 @@ export default async function Home() {
         </div>
 
       </div>
+        }
+        collections={
+          collections.length > 0 && (
 
-      {/* COLLECTIONS */}
-      {collections.length > 0 && (
+        <section className="px-4 sm:px-6 lg:px-[clamp(2rem,5vw,6rem)] pt-6 lg:pt-7 pb-4">
 
-        <section className="px-6 lg:px-10 py-24 lg:py-32">
+          <div>
 
-          <div className="max-w-7xl mx-auto">
-
-            <div className="reveal mb-14">
+            <div className="reveal mb-8">
 
               <SectionLabel>The Collections</SectionLabel>
 
@@ -441,54 +306,33 @@ export default async function Home() {
 
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div className={`grid gap-x-6 gap-y-8 sm:grid-cols-2 ${collections.length > 2 ? "lg:grid-cols-3" : ""}`}>
 
               {collections.map((c, i) => (
 
                 <Link
                   key={c.href}
                   href={c.href}
-                  className={`theme-dark reveal spotlight group relative block overflow-hidden h-[420px] lg:h-[520px] border border-white/10 hover:border-gold/50 transition-colors duration-500 ${COLLECTION_SPANS[i]}`}
+                  className="reveal group block"
                   style={{ "--d": `${(i % 3) * 110}ms` }}
                 >
 
-                  <Image
-                    src={c.image}
-                    alt={`Anamyst ${c.title}`}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 60vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                  />
+                  <span className="tilt block relative aspect-[4/3] overflow-hidden rounded-xl">
+                    <Image
+                      src={c.image}
+                      alt={`Anamyst ${c.title}`}
+                      fill
+                      sizes="(max-width: 640px) 92vw, 46vw"
+                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
+                    />
+                  </span>
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                  <span className="flex items-baseline justify-between gap-6 mt-5">
+                    <h3 className="text-3xl group-hover:text-gold transition-colors">{c.title}</h3>
+                    <span className="shrink-0 text-gold">Explore →</span>
+                  </span>
 
-                  <div className="absolute inset-x-0 bottom-0 p-7 lg:p-9">
-
-                    <p className="text-gold text-[11px] tracking-[0.3em] mb-3">
-
-                      0{i + 1}
-
-                    </p>
-
-                    <h3 className="text-3xl lg:text-4xl font-light mb-3">
-
-                      {c.title}
-
-                    </h3>
-
-                    <p className="text-white/70 font-light leading-relaxed max-w-sm mb-5">
-
-                      {c.desc}
-
-                    </p>
-
-                    <span className="uppercase tracking-[0.25em] text-[11px] text-gold">
-
-                      Explore →
-
-                    </span>
-
-                  </div>
+                  <span className="block mt-1.5 text-white/70 max-w-md leading-relaxed">{c.desc}</span>
 
                 </Link>
 
@@ -500,122 +344,23 @@ export default async function Home() {
 
         </section>
 
-      )}
-
-      {/* SIGNATURE SCENTS — swipeable rail */}
-      {featured.length > 0 && (
-
-        <section
-          id="signature"
-          className="py-24 lg:py-32 border-t border-white/10 scroll-mt-28"
-        >
-
-          <div className="reveal max-w-7xl mx-auto px-6 lg:px-10 mb-12 flex flex-wrap items-end justify-between gap-6">
-
-            <div>
-
-              <SectionLabel>Signature Scents</SectionLabel>
-
-              <h2 className="text-4xl md:text-6xl font-light tracking-tight">
-
-                Wear Your <span className="accent">Presence</span>
-
-              </h2>
-
-            </div>
-
-            <Link
-              href="/shop"
-              className="uppercase tracking-[0.25em] text-[11px] text-gold hover:text-white transition-colors"
-            >
-              View All →
-            </Link>
-
-          </div>
-
-          {/* phones and tablets: swipe sideways, two cards in full view with a
-              peek of the next; scroll-px keeps the margin after every swipe.
-              desktop: a 4-column grid */}
-          <ScentRail className="scent-rail max-w-7xl mx-auto flex gap-3 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-6 px-6 pb-2 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-10 lg:gap-y-10 lg:pb-0">
-
-            {featured.map((p, i) => (
-
-              <Link
-                key={String(p._id)}
-                href={`/product/${p._id}`}
-                className="reveal group block snap-start shrink-0 w-[42vw] sm:w-[30vw] lg:w-auto min-w-0"
-                style={{ "--d": `${(i % 4) * 90}ms` }}
-              >
-
-                <div className="spotlight relative aspect-[4/5] overflow-hidden border border-white/10 group-hover:border-gold/50 transition-colors duration-500 bg-white/5">
-
-                  <Image
-                    src={p.image}
-                    alt={p.name}
-                    fill
-                    sizes="(max-width: 640px) 42vw, (max-width: 1024px) 30vw, 25vw"
-                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                  />
-
-                  {p.tag && (
-
-                    <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-black/70 backdrop-blur text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.2em] px-2 sm:px-3 py-1 sm:py-1.5">
-
-                      {p.tag}
-
-                    </span>
-
-                  )}
-
-                </div>
-
-                <h3 className="mt-3 sm:mt-4 text-sm sm:text-lg font-light leading-snug group-hover:text-gold transition-colors">
-
-                  {p.name}
-
-                </h3>
-
-                <p className="mt-1 text-sm sm:text-base text-white/70">
-
-                  ₹{p.price}
-
-                  {p.oldPrice > p.price && (
-
-                    <span className="ml-2 text-white/40 line-through text-sm">
-
-                      ₹{p.oldPrice}
-
-                    </span>
-
-                  )}
-
-                </p>
-
-              </Link>
-
-            ))}
-
-          </ScentRail>
-
-        </section>
-
-      )}
+      )
+        }
+      />
 
       {/* ANATOMY OF A SCENT */}
-      <section className="px-6 lg:px-10 py-24 lg:py-32 border-t border-white/10">
+      <section className="panel page-stage glow-amber theme-dark px-6 lg:px-10 py-7 lg:py-9">
 
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 lg:gap-24 items-center">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
-          <div className="reveal relative aspect-[4/5] max-w-md mx-auto w-full border border-gold/20 shadow-[0_0_120px_rgba(212,175,55,0.12)]">
+          <div className="reveal relative aspect-[4/5] max-w-sm mx-auto w-full border border-gold/20 shadow-[0_0_120px_rgba(212,175,55,0.12)]">
 
             <span className="absolute -inset-3 border border-gold/10 pointer-events-none" />
 
-            <Image
-              src="/perfume-poster.jpg"
-              alt="Anamyst attar bottle with gold cap"
-              fill
-              sizes="(max-width: 1024px) 90vw, 448px"
-              className="object-cover"
+            <LazyVideo
+              src="/perfume.mp4"
+              poster="/perfume-poster.jpg"
+              label="Anamyst attar bottle with gold cap"
             />
 
           </div>
@@ -626,7 +371,7 @@ export default async function Home() {
 
               <SectionLabel>The Craft</SectionLabel>
 
-              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-12">
+              <h2 className="text-4xl md:text-6xl font-light tracking-tight mb-6">
 
                 A Scent Unfolds In <span className="accent">Three Acts</span>
 
@@ -643,7 +388,7 @@ export default async function Home() {
 
                 <div
                   key={layer.name}
-                  className="reveal relative pl-8 pb-10 last:pb-0"
+                  className="reveal relative pl-8 pb-6 last:pb-0"
                   style={{ "--d": `${i * 220}ms` }}
                 >
 
@@ -679,57 +424,43 @@ export default async function Home() {
 
       </section>
 
-      {/* THE ANAMYST EXPERIENCE */}
-      <section className="px-6 lg:px-10 py-24 lg:py-32 border-t border-white/10">
+      {/* WHAT YOU GET */}
+      <section className="px-4 sm:px-6 lg:px-[clamp(2rem,5vw,6rem)] py-7 lg:py-9">
 
-        <div className="max-w-7xl mx-auto">
+        <div className="grid lg:grid-cols-[1.1fr_1fr] gap-7 lg:gap-12 items-center">
 
-          <div className="reveal mb-14">
+          <div>
 
-            <SectionLabel>Why Choose Us</SectionLabel>
-
-            <h2 className="text-4xl md:text-6xl font-light tracking-tight">
-
-              The ANAMYST <span className="accent">Experience</span>
-
+            <h2 className="reveal text-4xl md:text-6xl mb-6 lg:mb-6">
+              Luxury, without the <span className="accent">luxury price</span>
             </h2>
 
-          </div>
-
-          {/* gap-px over a tinted grid draws the hairlines between cells */}
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-white/10 border border-white/10">
-
-            {EXPERIENCE.map((item, i) => (
-
-              <div
-                key={item.title}
-                className="reveal spotlight bg-black hover:bg-surface-warm transition-colors duration-500 p-8 lg:p-10"
-                style={{ "--d": `${i * 90}ms` }}
-              >
-
-                <p className="text-gold text-[11px] tracking-[0.3em] mb-10">
-
-                  0{i + 1}
-
-                </p>
-
-                <h3 className="text-2xl font-light mb-4">
-
-                  {item.title}
-
-                </h3>
-
-                <p className="text-white/60 font-light leading-relaxed">
-
-                  {item.desc}
-
-                </p>
-
-              </div>
-
-            ))}
+            <dl>
+              {EXPERIENCE.map((item, i) => (
+                <div
+                  key={item.title}
+                  className="reveal grid sm:grid-cols-[13rem_1fr] gap-x-8 gap-y-1 py-5 border-t border-white/15"
+                  style={{ "--d": `${i * 90}ms` }}
+                >
+                  <dt className="text-xl text-gold">{item.title}</dt>
+                  <dd className="text-white/75 leading-relaxed">{item.desc}</dd>
+                </div>
+              ))}
+            </dl>
 
           </div>
+
+          {boxPhoto && (
+            <div className="tilt relative aspect-[4/5] max-h-[500px] w-full rounded-xl overflow-hidden order-first lg:order-none">
+              <Image
+                src={boxPhoto}
+                alt="Anamyst perfume with its gift box"
+                fill
+                sizes="(max-width: 1024px) 92vw, 44vw"
+                className="object-cover"
+              />
+            </div>
+          )}
 
         </div>
 
@@ -751,7 +482,7 @@ export default async function Home() {
       />
 
       {/* WHAT IS ANAMYST — real text, because the logo is a drawing */}
-      <section className="px-6 py-24 border-t border-white/10">
+      <section className="px-6 pt-4 pb-7 lg:pb-9">
 
         <div className="reveal max-w-3xl mx-auto text-center">
 
@@ -761,7 +492,7 @@ export default async function Home() {
 
           </h2>
 
-          <p className="text-white/60 text-lg font-light leading-9">
+          <p className="text-white/60 text-lg font-light leading-7">
 
             Anamyst is an Indian affordable luxury fragrance brand based in
             Lucknow, Uttar Pradesh. Anamyst creates long-lasting perfumes,
@@ -780,23 +511,11 @@ export default async function Home() {
       <Testimonials />
 
       {/* CLOSING */}
-      <section className="closing-glow px-6 py-20 lg:py-28 border-t border-white/10 text-center">
+      <section className="panel page-stage glow-rose theme-dark px-6 py-7 lg:py-9 text-center">
+
+        {scents.length > 2 && <ScentRing scents={scents} />}
 
         <div className="reveal max-w-3xl mx-auto">
-
-          {/* small gold ornament */}
-          <div
-            aria-hidden="true"
-            className="flex items-center justify-center gap-4 mb-8"
-          >
-
-            <span className="w-16 h-px bg-gradient-to-r from-transparent to-gold" />
-
-            <span className="w-1.5 h-1.5 rotate-45 bg-gold" />
-
-            <span className="w-16 h-px bg-gradient-to-l from-transparent to-gold" />
-
-          </div>
 
           <h2 className="text-5xl md:text-7xl font-light tracking-tight mb-6">
 
@@ -804,7 +523,7 @@ export default async function Home() {
 
           </h2>
 
-          <p className="text-white/60 text-lg font-light leading-8 mb-10">
+          <p className="text-white/60 text-lg font-light leading-7 mb-6">
 
             ANAMYST blends sophistication, elegance, and timeless fragrance artistry into every bottle.
 

@@ -16,6 +16,9 @@ import { addToCart }
 from "../../../lib/cart";
 
 import toast from "react-hot-toast";
+import ProductCard from "../../../components/ProductCard";
+import Bottle3D from "../../../components/Bottle3D";
+import { baseName, lookOf } from "../../../lib/scentWorlds";
 
 export default function ProductClient({
   productId,
@@ -23,6 +26,8 @@ export default function ProductClient({
   initialRelated = [],
   reviewsSection = null,
 }) {
+
+  const [show3d, setShow3d] = useState(false);
 
   const [product, setProduct] =
     useState(initialProduct);
@@ -170,7 +175,7 @@ export default function ProductClient({
 
     return (
 
-      <div className="min-h-screen bg-black text-white flex items-center justify-center text-3xl font-bold">
+      <div className="min-h-[50vh] bg-black text-white flex items-center justify-center text-3xl font-bold">
 
         Loading...
 
@@ -185,7 +190,7 @@ export default function ProductClient({
 
     return (
 
-      <div className="min-h-screen bg-black text-white flex items-center justify-center text-3xl font-bold">
+      <div className="min-h-[50vh] bg-black text-white flex items-center justify-center text-3xl font-bold">
 
         Product not found
 
@@ -195,14 +200,20 @@ export default function ProductClient({
 
   }
 
+  const has3d = product.category === "Perfumes" && /50\s*ml/i.test(product.name);
+
+  /* the fragrance's own colours, as on the homepage */
+  const look = lookOf(product.name);
+
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-4 py-10 md:px-6 md:py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section
+        className="page-stage relative px-4 py-6 md:px-6 md:py-7"
+        style={{ "--glow": look.glow, "--deep": look.deep }}
+      >
 
         <div className="relative grid grid-cols-1 md:grid-cols-[1fr_1fr] gap-6 lg:gap-8 items-stretch max-w-7xl mx-auto">
 
@@ -231,6 +242,26 @@ export default function ProductClient({
                 {product.badge}
 
               </span>
+
+              {/* the 50ml bottle can be turned in 3D */}
+              {show3d && (
+                <div
+                  className="theme-dark absolute inset-0 z-20"
+                  style={{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, ${look.glow}, ${look.deep})` }}
+                >
+                  <Bottle3D name={baseName(product.name)} juice={look.juice} image={product.image} onDark />
+                </div>
+              )}
+
+              {has3d && (
+                <button
+                  type="button"
+                  onClick={() => setShow3d((on) => !on)}
+                  className="absolute bottom-4 right-4 z-30 px-5 py-2.5 rounded-full bg-white text-[#16120b] shadow-xl hover:bg-[#f0d168] transition-colors"
+                >
+                  {show3d ? "Back to photo" : "View in 3D"}
+                </button>
+              )}
 
               {galleryImages.length > 1 && (
 
@@ -412,7 +443,16 @@ export default function ProductClient({
             </div>
             {/* FRAGRANCE PROFILE */}
 
-          <div className="mb-4">
+          <div
+            className="mb-4"
+            hidden={
+              ![
+                product.topNotes, product.heartNotes, product.baseNotes,
+                product.longevity, product.projection, product.occasion,
+                product.season,
+              ].some(Boolean)
+            }
+          >
 
             <h2 className="text-lg font-semibold text-white mb-2">
               Fragrance Profile
@@ -459,21 +499,27 @@ export default function ProductClient({
 
                 </span>
 
-                <span className="text-lg text-gray-500 line-through">
+                {product.oldPrice > product.price && (
 
-                  ₹{product.oldPrice}
+                  <span className="text-lg text-gray-500 line-through">
 
-                </span>
+                    ₹{product.oldPrice}
+
+                  </span>
+
+                )}
 
               </div>
 
-             <span className="text-green-400 font-semibold text-sm">
+              {product.oldPrice > product.price && (
 
-                Save ₹
-                {product.oldPrice -
-                  product.price}
+                <span className="text-green-400 font-semibold text-sm">
 
-              </span>
+                  Save ₹{product.oldPrice - product.price}
+
+                </span>
+
+              )}
 
             </div>
 
@@ -596,78 +642,19 @@ export default function ProductClient({
       {reviewsSection}
 
       {/* RELATED PRODUCTS */}
-      <section className="px-6 py-20">
+      <section className="px-6 py-9">
 
         <div className="max-w-7xl mx-auto">
 
-          <h2 className="text-4xl font-bold mb-12 text-center">
+          <h2 className="text-4xl font-bold mb-6 text-center">
             Discover More Fragrances
           </h2>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 ">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-9 md:gap-6">
 
-            {relatedProducts.map(
-              (item) => (
-
-                <Link
-                  key={item._id}
-                  href={`/product/${item._id}`}
-                  className="h-full"
-                >
-
-                  <div className="h-full flex flex-col bg-white/5 border border-white/10 rounded-[32px] overflow-hidden hover:border-gold/40 transition duration-300 backdrop-blur-xl group">
-
-                    <div className="relative h-56 md:h-64 bg-black/40 overflow-hidden">
-
-                      <Image
-                        src={item.image}
-                        alt={item.name}
-                        fill
-                        loading="lazy"
-                        sizes="(max-width: 768px) 50vw, 25vw"
-                        className="object-cover group-hover:scale-105 transition-transform duration-700"
-                      />
-
-                    </div>
-
-                    <div className="flex flex-col flex-1 p-5 md:p-6">
-
-                      <h3 className="text-base md:text-lg font-semibold mb-2 text-white line-clamp-1">
-
-                        {item.name}
-
-                      </h3>
-
-                      <p className="text-gray-400 text-sm mb-4 leading-6 line-clamp-2">
-
-                        {item.description}
-
-                      </p>
-
-                      <div className="mt-auto flex items-center justify-between">
-
-                        <span className="text-xl md:text-2xl font-bold text-white">
-
-                          ₹{item.price}
-
-                        </span>
-
-                        <span className="text-gold text-xs uppercase tracking-[2px] font-medium">
-
-                          View →
-
-                        </span>
-
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                </Link>
-
-              )
-            )}
+            {relatedProducts.map((item) => (
+              <ProductCard key={item._id} product={item} />
+            ))}
 
           </div>
 

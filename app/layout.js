@@ -1,5 +1,6 @@
 
 import "./globals.css";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import Analytics from "../components/Analytics";
 import SiteShell from "../components/layout/SiteShell";
 import { connectDB } from "../lib/mongodb";
@@ -43,6 +44,21 @@ async function getOfferSettings() {
   }
 
 }
+
+/* always shown, even on slow connections; Next.js sizes the stand-in font
+   to match, so the text barely moves when they arrive */
+const display = Bodoni_Moda({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--display",
+});
+
+const text = Jost({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--text",
+});
 
 export const metadata = {
   metadataBase: new URL("https://www.anamyst.com"),
@@ -133,7 +149,7 @@ export default async function RootLayout({ children }) {
 
   return (
     /* the theme script below may set data-theme before React loads */
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${text.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
 
       <head>
 

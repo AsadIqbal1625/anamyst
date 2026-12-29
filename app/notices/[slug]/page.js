@@ -40,7 +40,7 @@ export default async function NoticeDetailPage({ params }) {
   }
 
   return (
-    <div className="min-h-screen bg-black text-white px-4 py-16">
+    <div className="page-glow glow-coral min-h-[50vh] bg-black text-white px-4 py-7">
       <div className="max-w-3xl mx-auto">
         <Link
           href="/notices"
@@ -62,7 +62,7 @@ export default async function NoticeDetailPage({ params }) {
         </h1>
 
         {notice.image && (
-          <div className="relative w-full h-[320px] md:h-[420px] rounded-[32px] overflow-hidden border border-white/10 mb-10">
+          <div className="relative w-full h-[320px] md:h-[420px] rounded-[32px] overflow-hidden border border-white/10 mb-6">
             <Image
               src={notice.image}
               alt={notice.title}
@@ -74,7 +74,7 @@ export default async function NoticeDetailPage({ params }) {
           </div>
         )}
 
-        <div className="text-gray-300 leading-9 text-lg whitespace-pre-line">
+        <div className="text-gray-300 leading-7 text-lg whitespace-pre-line">
           {notice.content}
         </div>
       </div>

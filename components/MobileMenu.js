@@ -47,11 +47,10 @@ export default function MobileMenu({
         bg-black
         border-r border-gold/20
         z-[999]
-        shadow-[0_0_100px_rgba(0,0,0,0.9)]
         transform transition-transform duration-500 ease-out
         flex flex-col ${
           isOpen
-            ? "translate-x-0"
+            ? "translate-x-0 shadow-[0_0_100px_rgba(0,0,0,0.9)]"
             : "-translate-x-full"
         }`}
       >

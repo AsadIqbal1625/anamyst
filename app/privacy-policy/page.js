@@ -2,12 +2,10 @@ export default function PrivacyPolicyPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-gold relative px-6 py-7">
 
         <div className="relative max-w-5xl mx-auto text-center">
 
@@ -23,7 +21,7 @@ export default function PrivacyPolicyPage() {
 
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
 
             Your privacy and data security
             are important to us at ANAMYST.
@@ -35,7 +33,7 @@ export default function PrivacyPolicyPage() {
       </section>
 
       {/* CONTENT */}
-      <section className="px-6 py-12">
+      <section className="px-6 py-6">
 
         <div className="max-w-4xl mx-auto space-y-8">
 
@@ -48,7 +46,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               We may collect customer information
               such as name, email address,
@@ -69,7 +67,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Customer information is used
               only for order processing,
@@ -90,7 +88,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               All payment transactions are
               securely processed through
@@ -111,7 +109,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               We implement reasonable
               security measures to protect
@@ -132,7 +130,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               We may use third-party services
               such as shipping providers,
@@ -152,7 +150,7 @@ export default function PrivacyPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               For privacy-related concerns
               or questions, contact us at:

@@ -226,7 +226,7 @@ export default function CartPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-[50vh] bg-black text-white">
 
       {/* REMOVE CONFIRMATION MODAL */}
       {confirmItem && (
@@ -306,9 +306,7 @@ export default function CartPage() {
 
       {/* HEADER (compact) */}
 
-      <section className="relative px-6 py-8 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-coral relative px-6 py-8">
 
         <div className="relative max-w-7xl mx-auto flex flex-wrap items-end justify-between gap-3">
 
@@ -347,9 +345,9 @@ export default function CartPage() {
 
       {cart.length === 0 ? (
 
-        <section className="px-6 py-12">
+        <section className="px-6 py-6">
 
-          <div className="max-w-md mx-auto bg-surface-deep border border-gold/20 rounded-3xl p-10 text-center">
+          <div className="max-w-md mx-auto bg-surface-deep border border-gold/20 rounded-3xl p-6 text-center">
 
             <div className="w-20 h-20 rounded-2xl bg-gold/10 flex items-center justify-center mx-auto mb-6">
 
@@ -740,7 +738,7 @@ export default function CartPage() {
 
       {/* SUGGESTIONS */}
 
-      <section className="px-6 pb-20 pt-8">
+      <section className="px-6 pb-9 pt-8">
 
         <div className="max-w-7xl mx-auto">
 
@@ -750,7 +748,7 @@ export default function CartPage() {
 
           </h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-9 md:gap-6">
 
             {products
               .slice(0, 4)

@@ -2,12 +2,10 @@ export default function RefundPolicyPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-gold relative px-6 py-7">
 
         <div className="relative max-w-5xl mx-auto text-center">
 
@@ -23,7 +21,7 @@ export default function RefundPolicyPage() {
 
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
 
             We are committed to providing
             premium luxury fragrances with
@@ -36,7 +34,7 @@ export default function RefundPolicyPage() {
       </section>
 
       {/* CONTENT */}
-      <section className="px-6 py-12">
+      <section className="px-6 py-6">
 
         <div className="max-w-4xl mx-auto space-y-8">
 
@@ -49,7 +47,7 @@ export default function RefundPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Returns are accepted only if the
               product received is damaged,
@@ -70,7 +68,7 @@ export default function RefundPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Due to hygiene and fragrance
               integrity reasons, opened or used
@@ -91,7 +89,7 @@ export default function RefundPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Approved refunds will be processed
               within 7-10 business days to the
@@ -111,7 +109,7 @@ export default function RefundPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               For refund or replacement requests,
               contact our support team at:

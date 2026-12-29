@@ -1,3 +1,5 @@
+import Bottle3D from "../../components/Bottle3D";
+import { lookOf } from "../../lib/scentWorlds";
 import { getSiteContent, paragraphs } from "../../lib/siteContent";
 
 export const metadata = {
@@ -19,14 +21,14 @@ export default async function AboutPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-20 border-b border-gold/20">
+      <section className="page-stage glow-rose relative px-6 py-9">
 
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+        <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1fr_24rem] gap-6 items-center">
 
-        <div className="relative max-w-5xl mx-auto text-center">
+        <div className="text-center lg:text-left">
 
           {about.heroEyebrow && (
             <p className="uppercase tracking-[6px] text-gold text-xs mb-5">
@@ -41,7 +43,7 @@ export default async function AboutPage() {
           {paragraphs(about.heroText).map((p, i) => (
             <p
               key={i}
-              className="text-gray-300 text-base md:text-xl max-w-3xl mx-auto leading-9 mb-4 last:mb-0"
+              className="text-gray-300 text-base md:text-xl max-w-3xl mx-auto lg:mx-0 leading-7 mb-4 last:mb-0"
             >
               {p}
             </p>
@@ -49,10 +51,16 @@ export default async function AboutPage() {
 
         </div>
 
+        <div className="relative h-80 lg:h-[26rem]">
+          <Bottle3D name="Womenth" juice={lookOf("Womenth").juice} />
+        </div>
+
+        </div>
+
       </section>
 
       {/* CONTENT */}
-      <section className="px-6 py-16">
+      <section className="px-6 py-7">
 
         {about.sections.length > 0 && (
 
@@ -62,7 +70,7 @@ export default async function AboutPage() {
 
               <div
                 key={i}
-                className="bg-white/5 border border-white/10 rounded-[28px] p-10 hover:border-gold/40 transition duration-300"
+                className="tilt bg-white/5 border border-white/10 rounded-[28px] p-6 hover:border-gold/40 transition duration-300"
               >
 
                 {s.eyebrow && (
@@ -78,7 +86,7 @@ export default async function AboutPage() {
                 )}
 
                 {paragraphs(s.body).map((p, j) => (
-                  <p key={j} className="text-gray-300 leading-9 text-lg mb-5 last:mb-0">
+                  <p key={j} className="text-gray-300 leading-7 text-lg mb-5 last:mb-0">
                     {p}
                   </p>
                 ))}
@@ -116,7 +124,7 @@ export default async function AboutPage() {
         {/* BRAND STATEMENT */}
         {about.quote && (
 
-          <div className="max-w-4xl mx-auto text-center mt-20">
+          <div className="max-w-4xl mx-auto text-center mt-9">
 
             {about.quoteLabel && (
               <p className="uppercase tracking-[6px] text-gold text-xs mb-6">

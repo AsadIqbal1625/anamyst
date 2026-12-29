@@ -87,12 +87,12 @@ export default function TrackOrderPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white px-4 py-16">
+    <div className="page-glow glow-blue min-h-[50vh] bg-black text-white px-4 py-7">
 
       <div className="max-w-6xl mx-auto">
 
         {/* HEADER */}
-        <div className="text-center mb-14">
+        <div className="text-center mb-7">
 
           <p className="uppercase tracking-[6px] text-gold text-xs mb-5">
 
@@ -106,7 +106,7 @@ export default function TrackOrderPage() {
 
           </h1>
 
-          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto leading-7">
 
             Enter your Order ID along with the phone number or email used on the order.
 
@@ -117,7 +117,7 @@ export default function TrackOrderPage() {
         {/* SEARCH BOX */}
         <form
                 onSubmit={handleSearch}
-                className="bg-white/5 border border-white/10 rounded-[32px] p-6 md:p-8 mb-14"
+                className="bg-white/5 border border-white/10 rounded-[32px] p-6 md:p-8 mb-7"
                 >
 
                 <div className="flex flex-col md:flex-row gap-5">
@@ -189,7 +189,7 @@ export default function TrackOrderPage() {
         {searched &&
           orders.length === 0 && (
 
-            <div className="text-center border border-white/10 bg-white/5 rounded-[32px] py-20">
+            <div className="text-center border border-white/10 bg-white/5 rounded-[32px] py-9">
 
               <h2 className="text-4xl font-bold mb-5">
 

@@ -63,7 +63,7 @@ export default function ShopClient({ initialProducts = [], search = "" }) {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="page-glow glow-amber min-h-[50vh] bg-black text-white overflow-hidden">
 
       <ShopToolbar
         heading="Affordable Luxury Perfumes by Anamyst"
@@ -84,11 +84,11 @@ export default function ShopClient({ initialProducts = [], search = "" }) {
 
       )}
 
-      <section className="px-6 pt-6 pb-20">
+      <section className="px-4 sm:px-6 pt-8 pb-9">
 
         {shown.length > 0 ? (
 
-          <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3.5 gap-y-9 md:gap-x-6 md:gap-y-7">
 
             {shown.map((product, index) => (
 
@@ -104,7 +104,7 @@ export default function ShopClient({ initialProducts = [], search = "" }) {
 
         ) : (
 
-          <div className="text-center py-20">
+          <div className="text-center py-9">
 
             <h2 className="text-3xl font-light mb-4">No Products Found</h2>
 

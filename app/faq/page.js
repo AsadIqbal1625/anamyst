@@ -47,12 +47,10 @@ export default async function FAQPage() {
         />
       )}
 
-      <div className="min-h-screen bg-black text-white overflow-hidden">
+      <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
         {/* HERO */}
-        <section className="relative px-6 py-20 border-b border-gold/20">
-
-          <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+        <section className="page-stage glow-amber relative px-6 py-9">
 
           <div className="relative max-w-5xl mx-auto text-center">
 
@@ -67,7 +65,7 @@ export default async function FAQPage() {
             </h1>
 
             {faq.heroText && (
-              <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+              <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
                 {faq.heroText}
               </p>
             )}
@@ -77,7 +75,7 @@ export default async function FAQPage() {
         </section>
 
         {/* FAQ ITEMS */}
-        <section className="px-6 py-16">
+        <section className="px-6 py-7">
 
           <div className="max-w-3xl mx-auto space-y-6">
 
@@ -101,7 +99,7 @@ export default async function FAQPage() {
                     </h2>
 
                     {paragraphs(item.a).map((p, i) => (
-                      <p key={i} className="text-gray-300 leading-8 mb-3 last:mb-0">
+                      <p key={i} className="text-gray-300 leading-7 mb-3 last:mb-0">
                         {p}
                       </p>
                     ))}
@@ -117,7 +115,7 @@ export default async function FAQPage() {
           </div>
 
           {/* CONTACT CTA */}
-          <div className="max-w-3xl mx-auto mt-14 text-center bg-gold/5 border border-gold/20 rounded-[28px] p-10">
+          <div className="max-w-3xl mx-auto mt-7 text-center bg-gold/5 border border-gold/20 rounded-[28px] p-6">
 
             <p className="uppercase tracking-[5px] text-gold text-xs mb-4">
               Still Have Questions?

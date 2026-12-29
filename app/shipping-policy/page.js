@@ -11,12 +11,10 @@ export default function ShippingPolicyPage() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white overflow-hidden">
+    <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="relative px-6 py-16 border-b border-gold/20">
-
-        <div className="absolute inset-0 bg-gradient-to-b from-gold/10 to-transparent" />
+      <section className="page-stage glow-gold relative px-6 py-7">
 
         <div className="relative max-w-5xl mx-auto text-center">
 
@@ -32,7 +30,7 @@ export default function ShippingPolicyPage() {
 
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-8">
+          <p className="text-gray-300 text-base md:text-lg max-w-2xl mx-auto leading-7">
 
             We deliver premium luxury
             fragrances across India with
@@ -46,7 +44,7 @@ export default function ShippingPolicyPage() {
       </section>
 
       {/* CONTENT */}
-      <section className="px-6 py-12">
+      <section className="px-6 py-6">
 
         <div className="max-w-4xl mx-auto space-y-8">
 
@@ -59,7 +57,7 @@ export default function ShippingPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Orders are processed within 1-2
               business days after payment
@@ -80,7 +78,7 @@ export default function ShippingPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Standard delivery takes 3-7
               business days depending on your
@@ -102,7 +100,7 @@ export default function ShippingPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               We currently ship all over India.
               Shipping charges, if applicable,
@@ -123,7 +121,7 @@ export default function ShippingPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               Once your order is shipped, you
               will receive a confirmation email
@@ -144,7 +142,7 @@ export default function ShippingPolicyPage() {
 
             </h2>
 
-            <p className="text-gray-300 leading-8">
+            <p className="text-gray-300 leading-7">
 
               All packages are securely sealed
               and quality-checked before
