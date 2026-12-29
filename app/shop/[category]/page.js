@@ -19,7 +19,23 @@ export async function generateMetadata({ params }) {
 
   const lower = categoryName.toLowerCase();
 
+  /* a collection with nothing in it yet shouldn't be indexed */
+  let empty = false;
+
+  try {
+    await connectDB();
+    const all = await Product.find({}, "category").lean();
+    empty = !all.some(
+      (p) =>
+        (p.category || "").toLowerCase().replace(/\s+/g, "-") ===
+        decodeURIComponent(category).toLowerCase()
+    );
+  } catch {
+    /* unknown: leave the page indexable */
+  }
+
   return {
+    ...(empty && { robots: { index: false, follow: true } }),
     title: `Affordable Luxury ${categoryName} | Long Lasting | Anamyst`,
     description: `Shop Anamyst ${lower}: affordable luxury ${lower} made with premium fragrance oils for long-lasting wear. Secure checkout and delivery across India.`,
     alternates: {

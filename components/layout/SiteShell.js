@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Tracker from "@/components/Tracker";
 import { Toaster } from "react-hot-toast";
 import WelcomeOfferPopup from "../WelcomeOfferPopup";
+import ScentAssistant from "../ScentAssistant";
 
 const toasterProps = {
   position: "bottom-center",
@@ -106,6 +107,9 @@ export default function SiteShell({
         </div>
 
       </a>
+
+      {/* guided shopping assistant */}
+      <ScentAssistant />
 
     </>
 

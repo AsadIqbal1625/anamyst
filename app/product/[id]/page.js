@@ -42,17 +42,24 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  /* starts with the name and price, so the 20ml and 50ml sizes don't show
+     Google identical snippets */
+  const about = String(product.description || "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const snippet = `${product.name}, ₹${product.price}. ${
+    about ||
+    "An affordable luxury fragrance by Anamyst, made with premium oils for long-lasting wear."
+  }`.slice(0, 160);
+
   return {
     /* the price in the title helps shoppers comparing in search results */
     title: `${product.name} – ₹${product.price} | Anamyst`,
-    description:
-      product.description?.substring(0, 160) ||
-      `${product.name} by Anamyst: an affordable luxury fragrance made with premium oils for long-lasting wear.`,
+    description: snippet,
     openGraph: {
       title: `${product.name} – ₹${product.price} | Anamyst`,
-      description:
-        product.description?.substring(0, 160) ||
-        "Affordable luxury fragrance by Anamyst.",
+      description: snippet,
       images: [
         {
           url: product.image,
