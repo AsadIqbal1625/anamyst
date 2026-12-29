@@ -6,7 +6,7 @@ import { photo } from "../lib/scentWorlds";
 import s from "./three-d.module.css";
 
 /* The 3D bottle, for any page. It fills the box it is placed in. The 3D
-   library is fetched only once the page has settled; until then, and on
+   library is fetched only after the page has settled; until then, and on
    devices without 3D, the real photo stands in its place.
    onDark: the box behind it stays dark even in the light theme. */
 
@@ -16,6 +16,25 @@ const label = Archivo({
   preload: false,
   variable: "--label",
 });
+
+/* True only when a real graphics chip can draw the bottle. Without one the
+   main processor would have to, which freezes the page; those visitors
+   keep the photo, and the 3D library is never downloaded. */
+function canDraw3D() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl2", {
+      failIfMajorPerformanceCaveat: true,
+    });
+    if (!gl) return false;
+    /* some browsers draw in software without saying so; the name tells */
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(name);
+  } catch {
+    return false;
+  }
+}
 
 export default function Bottle3D({ name, juice, image, onDark = false }) {
 
@@ -29,6 +48,8 @@ export default function Bottle3D({ name, juice, image, onDark = false }) {
     let gone = false;
 
     const begin = async () => {
+
+      if (!canDraw3D()) return;
 
       try {
 
@@ -54,14 +75,29 @@ export default function Bottle3D({ name, juice, image, onDark = false }) {
 
     };
 
-    const idle = window.requestIdleCallback
-      ? window.requestIdleCallback(begin, { timeout: 2500 })
-      : setTimeout(begin, 800);
+    /* the photo first, and the 3D only once the visitor moves, touches or
+       scrolls (or has stayed a while), so it never slows the page's arrival */
+    const phone = window.matchMedia("(pointer: coarse)").matches;
+    const signs = ["pointermove", "pointerdown", "touchstart", "scroll"];
+
+    let idle = 0;
+    let begun = false;
+
+    const start = () => {
+      if (begun) return;
+      begun = true;
+      signs.forEach((e) => window.removeEventListener(e, start));
+      begin();
+    };
+
+    signs.forEach((e) => window.addEventListener(e, start, { passive: true }));
+    idle = setTimeout(start, phone ? 8000 : 5000);
 
     return () => {
       gone = true;
-      if (window.cancelIdleCallback) window.cancelIdleCallback(idle);
-      else clearTimeout(idle);
+      begun = true;
+      signs.forEach((e) => window.removeEventListener(e, start));
+      clearTimeout(idle);
       bottle.current?.destroy();
       bottle.current = null;
     };
@@ -81,7 +117,7 @@ export default function Bottle3D({ name, juice, image, onDark = false }) {
 
       {!ready && image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img className={s.poster} src={photo(image, 700)} alt={`${name} by Anamyst`} />
+        <img className={s.poster} src={photo(image, 480)} fetchPriority="high" alt={`${name} by Anamyst`} />
       )}
 
       <canvas

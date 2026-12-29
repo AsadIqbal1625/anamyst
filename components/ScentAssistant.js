@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import AnaMascot from "./AnaMascot";
+import a from "./assistant.module.css";
 
 /* The assistant's button. The chat itself is downloaded only when someone
    opens it, so it costs nothing on page load. It never opens by itself:
@@ -80,8 +82,8 @@ export default function ScentAssistant() {
                 onClick={openChat}
                 className="text-left text-sm text-white leading-relaxed"
               >
-                Not sure which scent suits you?{" "}
-                <span className="text-gold">Let me help you choose.</span>
+                Hi, I&apos;m Ana!{" "}
+                <span className="text-gold">Play my 20-second scent game?</span>
               </button>
 
               <button
@@ -101,10 +103,10 @@ export default function ScentAssistant() {
             type="button"
             onClick={openChat}
             aria-label="Find my scent"
-            className="group h-14 min-w-14 px-4 justify-center rounded-full bg-black border border-gold/50 hover:border-gold text-gold text-xs uppercase tracking-[0.15em] shadow-2xl flex items-center transition-colors"
+            title="Find my scent"
+            className={a.launcher}
           >
-            <span aria-hidden="true" className="text-xl">✦</span>
-            <span className="max-w-0 overflow-hidden whitespace-nowrap transition-all duration-300 md:group-hover:max-w-40 md:group-hover:ml-2">Find my scent</span>
+            <AnaMascot mood={invite ? "happy" : "idle"} level={0.6} />
           </button>
 
         </div>
