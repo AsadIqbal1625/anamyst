@@ -7,8 +7,7 @@ import s from "./three-d.module.css";
 
 /* The 3D bottle, for any page. It fills the box it is placed in. The 3D
    library is fetched only after the page has settled; until then, and on
-   devices without 3D, the real photo stands in its place.
-   onDark: the box behind it stays dark even in the light theme. */
+   devices without 3D, the real photo stands in its place. */
 
 const label = Archivo({
   subsets: ["latin"],
@@ -36,7 +35,7 @@ function canDraw3D() {
   }
 }
 
-export default function Bottle3D({ name, juice, image, onDark = false }) {
+export default function Bottle3D({ name, juice, image }) {
 
   const canvas = useRef(null);
   const bottle = useRef(null);
@@ -63,7 +62,6 @@ export default function Bottle3D({ name, juice, image, onDark = false }) {
         bottle.current = createBottle(canvas.current, {
           ...latest.current,
           font,
-          onDark,
           still: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
         });
 
@@ -102,7 +100,7 @@ export default function Bottle3D({ name, juice, image, onDark = false }) {
       bottle.current = null;
     };
 
-  }, [onDark]);
+  }, []);
 
   /* a different scent: spin round and change the label and juice */
   useEffect(() => {

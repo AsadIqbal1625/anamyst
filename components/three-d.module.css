@@ -74,6 +74,10 @@
   box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.9);
 }
 
+/* the backs are pale in the light theme */
+:global(:root[data-theme="light"]) .ringCard::before { background: linear-gradient(160deg, #f3dfae, #d9b45e); }
+:global(:root[data-theme="light"]) .ringCard img { box-shadow: 0 20px 36px -20px rgba(60, 20, 40, 0.6); }
+
 /* the back of each card, seen on the far side of the ring */
 .ringCard::before {
   content: "";
@@ -92,7 +96,6 @@
   left: -1rem;
   right: -1rem;
   text-align: center;
-  color: #fff;
   backface-visibility: hidden;
 }
 

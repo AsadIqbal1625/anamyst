@@ -148,16 +148,16 @@ export default async function RootLayout({ children }) {
   ]);
 
   return (
-    /* the theme script below may set data-theme before React loads */
-    <html lang="en" className={`${display.variable} ${text.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
+    /* light by default; the script below may switch to dark before React loads */
+    <html lang="en" data-theme="light" className={`${display.variable} ${text.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
 
       <head>
 
-        {/* apply a saved light/dark choice before the first paint, so the
+        {/* apply a saved dark choice before the first paint, so the
             page never flashes the wrong colours */}
         <script
           id="theme-init"
-          dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem(\"theme\")===\"light\")document.documentElement.dataset.theme=\"light\"}catch(e){}" }}
+          dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem(\"theme\")===\"dark\")delete document.documentElement.dataset.theme}catch(e){}" }}
         />
 
       </head>

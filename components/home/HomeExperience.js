@@ -72,7 +72,7 @@ function Stage({ worlds }) {
 
   return (
 
-    <section className={`${s.stage} theme-dark`} style={{ "--glow": world.glow, "--deep": world.deep }}>
+    <section className={s.stage} style={{ "--glow": world.glow, "--deep": world.deep }}>
 
       <h1 className={s.promise}>
         {NUMBERS[worlds.length] || worlds.length} scents. One of them is you.
@@ -81,7 +81,7 @@ function Stage({ worlds }) {
       <span key={world.name} aria-hidden="true" className={s.ghost}>{world.name}</span>
 
       <div className={s.plinth}>
-        <Bottle3D name={world.name} juice={world.juice} image={world.image} onDark />
+        <Bottle3D name={world.name} juice={world.juice} image={world.image} />
       </div>
 
       <div className={s.details} key={`d-${world.name}`}>
@@ -208,7 +208,7 @@ function Finder({ products }) {
 
   return (
 
-    <section className={`${s.finder} panel theme-dark`}>
+    <section className={`${s.finder} panel`}>
 
       <h2>Find the one that&apos;s yours</h2>
 

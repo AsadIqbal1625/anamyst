@@ -1,7 +1,7 @@
 "use client";
 
-/* Switches the whole storefront between dark gold (default) and light
-   ivory. The choice is remembered in this browser; a small script in
+/* Switches the whole storefront between light (default) and dark
+   gold. The choice is remembered in this browser; a small script in
    app/layout.js applies it before the page paints, so there's no flash.
 
    Both icons are always rendered and CSS shows the right one, so the

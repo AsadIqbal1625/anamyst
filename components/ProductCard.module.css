@@ -6,14 +6,28 @@
 .card:hover .photo img { scale: 1.05; }
 .photo span { position: absolute; left: 0.6rem; top: 0.6rem; padding: 0.3rem 0.7rem; border-radius: 999px; background: #f4ead0; color: #17120a; font-size: 0.78rem; font-weight: 500; }
 .name { font-size: 1.05rem; line-height: 1.3; }
-.scents { font-size: 0.9rem; opacity: 0.7; margin-top: 0.2rem; }
+.scents { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.4rem; }
+.scents i { font-style: normal; font-size: 0.82rem; line-height: 1.2; padding: 0.2rem 0.6rem; border-radius: 99px; background: color-mix(in srgb, var(--glow) 26%, var(--background)); color: color-mix(in srgb, var(--glow) 45%, var(--foreground)); }
 .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.55rem; margin: auto 0 0.75rem; padding-top: 0.5rem; }
-.price b { font-size: 1.25rem; font-weight: 500; }
+.price b { font-size: 1.25rem; font-weight: 600; }
 .price s { opacity: 0.6; }
 .price em { font-style: normal; color: var(--color-green-400); font-size: 0.92rem; }
 .card > button { padding: 0.8rem; border-radius: 999px; border: 1px solid var(--color-gold); color: var(--color-gold); transition: background-color 0.2s, color 0.2s; }
 .card > button:hover { background: var(--color-gold); color: var(--color-black); }
 
+
+/* light theme: a white card, wine and teal labels, and a solid dark
+   button, so the picture, words, price and action each read apart */
+:global(:root[data-theme="light"]) .card { padding: 0.55rem 0.55rem 0.7rem; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(40, 28, 8, 0.08), 0 20px 36px -28px rgba(40, 28, 8, 0.5); }
+:global(:root[data-theme="light"]) .photo { box-shadow: none; }
+:global(:root[data-theme="light"]) .photo span:not(.badge) { background: #1d5f66; color: #fff; }
+:global(:root[data-theme="light"]) .photo span[data-best="true"] { background: #8e1f3f; }
+:global(:root[data-theme="light"]) .photo .badge { background: rgba(255, 255, 255, 0.92); color: #1b1720; }
+:global(:root[data-theme="light"]) .stars { color: #a05a00; }
+:global(:root[data-theme="light"]) .stars span { color: #5b6372; opacity: 1; }
+:global(:root[data-theme="light"]) .price s { color: #5b6372; opacity: 1; }
+:global(:root[data-theme="light"]) .card > button { background: #1b1720; border-color: #1b1720; color: #fff; }
+:global(:root[data-theme="light"]) .card > button:hover { background: #8e1f3f; border-color: #8e1f3f; }
 
 .photo .badge { left: auto; right: 0.6rem; background: rgba(12, 9, 4, 0.72); color: #f4ead0; }
 .stars { margin-top: 0.3rem; font-size: 0.9rem; color: var(--color-gold); }

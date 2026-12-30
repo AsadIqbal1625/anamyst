@@ -349,11 +349,11 @@ export default async function Home() {
       />
 
       {/* ANATOMY OF A SCENT */}
-      <section className="panel page-stage glow-amber theme-dark px-6 lg:px-10 py-7 lg:py-9">
+      <section className="panel page-stage glow-amber px-6 lg:px-10 py-7 lg:py-9">
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
 
-          <div className="reveal relative aspect-[4/5] max-w-sm mx-auto w-full border border-gold/20 shadow-[0_0_120px_rgba(212,175,55,0.12)]">
+          <div className="reveal relative aspect-[4/5] max-w-sm mx-auto w-full border border-gold/20 shadow-[0_30px_70px_-35px_rgba(60,35,5,0.7)]">
 
             <span className="absolute -inset-3 border border-gold/10 pointer-events-none" />
 
@@ -511,7 +511,7 @@ export default async function Home() {
       <Testimonials />
 
       {/* CLOSING */}
-      <section className="panel page-stage glow-rose theme-dark px-6 py-7 lg:py-9 text-center">
+      <section className="panel page-stage glow-rose px-6 py-7 lg:py-9 text-center">
 
         {scents.length > 2 && <ScentRing scents={scents} />}
 

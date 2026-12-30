@@ -1,6 +1,25 @@
 import Bottle3D from "../../components/Bottle3D";
 import { lookOf } from "../../lib/scentWorlds";
 import { getSiteContent, paragraphs } from "../../lib/siteContent";
+import { connectDB } from "../../lib/mongodb";
+import Product from "../../models/Product";
+
+/* the bottle at the top of the page */
+const BOTTLE = "Arabian Meadows";
+
+/* its photo, shown until the 3D is ready and on devices without 3D */
+async function bottlePhoto() {
+  try {
+    await connectDB();
+    const p = await Product.findOne(
+      { name: new RegExp(`^${BOTTLE}.*50\\s*ml`, "i") },
+      "image"
+    ).lean();
+    return p?.image;
+  } catch {
+    return undefined;
+  }
+}
 
 export const metadata = {
   title: "About Anamyst | Affordable Luxury Fragrances from Lucknow",
@@ -17,14 +36,14 @@ export const revalidate = 3600;
 
 export default async function AboutPage() {
 
-  const about = await getSiteContent("about");
+  const [about, image] = await Promise.all([getSiteContent("about"), bottlePhoto()]);
 
   return (
 
     <div className="min-h-[50vh] bg-black text-white overflow-hidden">
 
       {/* HERO */}
-      <section className="page-stage glow-rose relative px-6 py-9">
+      <section className="page-stage glow-gold relative px-6 py-9">
 
         <div className="relative max-w-6xl mx-auto grid lg:grid-cols-[1fr_24rem] gap-6 items-center">
 
@@ -52,7 +71,7 @@ export default async function AboutPage() {
         </div>
 
         <div className="relative h-80 lg:h-[26rem]">
-          <Bottle3D name="Womenth" juice={lookOf("Womenth").juice} />
+          <Bottle3D name={BOTTLE} juice={lookOf(BOTTLE).juice} image={image} />
         </div>
 
         </div>

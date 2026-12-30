@@ -25,7 +25,7 @@
   justify-items: center;
   overflow: hidden;
   padding: 1.4rem 1.25rem 1.5rem;
-  color: #fff;
+  color: var(--foreground);
   background:
     radial-gradient(ellipse 75% 46% at 50% 36%, var(--glow), transparent 72%),
     radial-gradient(ellipse 60% 10% at 50% 60%, rgba(255, 255, 255, 0.1), transparent 70%),
@@ -45,7 +45,7 @@
   font-size: clamp(4.5rem, 21vw, 19rem);
   line-height: 1;
   white-space: nowrap;
-  color: rgba(255, 255, 255, 0.1);
+  color: color-mix(in srgb, var(--foreground) 10%, transparent);
   pointer-events: none;
 }
 
@@ -54,11 +54,11 @@
 .details { position: relative; display: grid; justify-items: center; gap: 0.6rem; text-align: center; padding-top: 0.75rem; }
 .details h2 { font-size: clamp(2.3rem, 10vw, 3rem); }
 .line { font-size: 1.15rem; }
-.scents { color: rgba(255, 255, 255, 0.75); }
+.scents { color: color-mix(in srgb, var(--foreground) 75%, transparent); }
 
 .sizeRow { display: flex; gap: 0.5rem; padding-top: 0.25rem; }
-.sizeRow button { min-width: 4.5rem; padding: 0.55rem 1rem; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px; }
-.sizeRow button[aria-pressed="true"] { background: #fff; color: #16120b; border-color: #fff; }
+.sizeRow button { min-width: 4.5rem; padding: 0.55rem 1rem; border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); border-radius: 999px; }
+.sizeRow button[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
 
 .buyRow { display: flex; align-items: center; gap: 1.1rem; padding-top: 0.4rem; }
 .buyRow b { font-size: 1.7rem; font-weight: 500; }
@@ -66,18 +66,18 @@
 .buyRow button:hover { filter: brightness(1.1); }
 .buyRow a { text-decoration: underline; text-underline-offset: 0.3em; }
 
-.sizeNote { max-width: 19rem; font-size: 0.88rem; line-height: 1.35; color: rgba(255, 255, 255, 0.75); }
+.sizeNote { max-width: 19rem; font-size: 0.88rem; line-height: 1.35; color: color-mix(in srgb, var(--foreground) 75%, transparent); }
 
 .picker { position: relative; display: flex; align-items: center; gap: 0.5rem; max-width: 100%; margin-top: 1.5rem; }
 .picker > button { display: none; font-size: 2.4rem; line-height: 1; padding: 0.5rem 0.9rem; }
-.picker > button:hover { color: #f0d168; }
+.picker > button:hover { color: var(--color-gold); }
 .picker > div { display: flex; gap: 0.6rem; overflow-x: auto; padding: 0.3rem; scrollbar-width: none; }
 
-.picker > div button { flex: 0 0 4.4rem; opacity: 0.65; transition: opacity 0.3s, translate 0.3s; }
+.picker > div button { flex: 0 0 4.4rem; opacity: 0.8; transition: opacity 0.3s, translate 0.3s; }
 .picker > div button:hover, .picker > div button[aria-pressed="true"] { opacity: 1; }
 .picker > div button[aria-pressed="true"] { translate: 0 -3px; }
 .picker img { height: 4.6rem; border-radius: 8px; }
-.picker button[aria-pressed="true"] img { outline: 2px solid #f0d168; outline-offset: 2px; }
+.picker button[aria-pressed="true"] img { outline: 2px solid var(--color-gold-bright); outline-offset: 2px; }
 .picker span { display: block; margin-top: 0.4rem; font-size: 0.75rem; line-height: 1.15; }
 
 @media (min-width: 900px) {
@@ -111,6 +111,14 @@
   @keyframes arrive { from { opacity: 0; transform: translateX(2.5rem); } }
 }
 
+/* light theme: the same light in a clear pastel, melting into the page */
+:global(:root[data-theme="light"]) .stage {
+  background:
+    linear-gradient(to bottom, transparent 72%, var(--background)),
+    radial-gradient(ellipse 46% 60% at 50% 40%, #fff, transparent 75%),
+    linear-gradient(120deg, color-mix(in srgb, var(--glow) 38%, #fff), color-mix(in srgb, var(--glow) 20%, #fff));
+}
+
 /* ================= STORE ================= */
 
 .store { padding: 1.75rem 1rem 2rem; }
@@ -134,14 +142,14 @@
 
 /* ================= FINDER ================= */
 
-.finder { color: #fff; background: radial-gradient(ellipse 70% 60% at 50% 0%, #3b2a08, transparent 75%), #0b0803; }
+.finder { background: radial-gradient(ellipse 70% 60% at 50% 0%, #3b2a08, transparent 75%), #0b0803; }
 .finder h2 { text-align: center; }
 .who { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin: 1rem 0 1.25rem; }
-.who button { border-color: rgba(255, 255, 255, 0.35); }
-.who button[aria-pressed="true"] { background: #fff; color: #17120a; }
+:global(:root[data-theme="light"]) .finder { background: linear-gradient(150deg, #d3e1ea, #eef4f6 70%); }
+.who button[aria-pressed="true"] { background: var(--foreground); color: var(--background); }
 
 .moods { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.moods button { position: relative; overflow: hidden; background: #17110a; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; min-height: 13rem; padding: 1.1rem; text-align: left; border-radius: 12px; border: 2px solid transparent; transition: border-color 0.2s, translate 0.3s; }
+.moods button { position: relative; overflow: hidden; background: #17110a padding-box; color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 0.35rem; min-height: 13rem; padding: 1.1rem; text-align: left; border-radius: 12px; border: 2px solid transparent; transition: border-color 0.2s, translate 0.3s; }
 .moods button:hover { translate: 0 -5px; }
 .moods button[aria-pressed="true"] { border-color: #f0d168; }
 .moods b { font-family: var(--display), serif; font-weight: 400; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.05; }

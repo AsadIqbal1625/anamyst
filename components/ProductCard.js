@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import { addToCart } from "../lib/cart";
-import { scentTags } from "../lib/scentWorlds";
+import { lookOf, scentTags } from "../lib/scentWorlds";
 import s from "./ProductCard.module.css";
 
 /* The product card used across the store. It tilts toward the mouse,
@@ -34,7 +34,7 @@ export default function ProductCard({ product: p, priority = false }) {
 
   return (
 
-    <article ref={card} className={s.card} onPointerMove={tilt} onPointerLeave={flat}>
+    <article ref={card} className={s.card} style={{ "--glow": lookOf(p.name).glow }} onPointerMove={tilt} onPointerLeave={flat}>
 
       <Link href={href} className={s.photo}>
         <Image
@@ -44,14 +44,16 @@ export default function ProductCard({ product: p, priority = false }) {
           preload={priority}
           sizes="(max-width: 768px) 48vw, (max-width: 1024px) 32vw, 300px"
         />
-        {p.tag && <span>{p.tag}</span>}
+        {p.tag && <span data-best={/best/i.test(p.tag)}>{p.tag}</span>}
         {p.badge && <span className={s.badge}>{p.badge}</span>}
       </Link>
 
       <Link href={href} className={s.name}>{p.name}</Link>
 
+      {/* each scent in its own fragrance's colour */}
       <p className={s.scents}>
-        {scentTags(p).join(", ") || (p.category === "Fresheners" ? "Car freshener" : "")}
+        {(scentTags(p).length ? scentTags(p).slice(0, 3) : p.category === "Fresheners" ? ["Car freshener"] : [])
+          .map((tag) => <i key={tag}>{tag}</i>)}
       </p>
 
       {p.reviews > 0 && (

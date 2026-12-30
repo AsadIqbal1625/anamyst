@@ -86,7 +86,7 @@ export default function SiteShell({
         className="theme-dark fixed bottom-24 md:bottom-6 right-4 md:right-6 z-[9999] group"
       >
 
-        <div className="flex items-center justify-center w-14 h-14 rounded-full bg-black/70 backdrop-blur-xl border border-gold/30 hover:border-gold shadow-2xl transition-all duration-300 hover:scale-110">
+        <div className="flex items-center justify-center w-14 h-14 rounded-full bg-[#0f7a48] shadow-lg transition-all duration-300 hover:scale-110">
 
           <svg
             xmlns="http://www.w3.org/2000/svg"

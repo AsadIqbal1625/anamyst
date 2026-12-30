@@ -261,8 +261,9 @@ select:-webkit-autofill {
 
 /* ===== DARK / LIGHT THEME =====
    Brand colours as shared theme colours (text-gold, bg-surface, ...).
-   Dark gold is the default; the light look swaps the same colours, so
-   every page follows without per-page changes. */
+   Light is what visitors see first (data-theme on <html>, app/layout.js).
+   The dark values are written here, and the light look swaps the same
+   colours, so every page follows without per-page changes. */
 @theme {
   --color-gold: #d4af37;
   --color-gold-bright: #e6c34a;
@@ -278,17 +279,17 @@ select:-webkit-autofill {
    light on black becomes dark on ivory with the same contrast. */
 :root[data-theme="light"] {
   color-scheme: light;
-  --background: #f7f3ea;
+  --background: #fcfaf6;
   --foreground: #16120b;
   --color-white: #16120b;
-  --color-black: #f7f3ea;
-  --color-gold: #8c6a12;
+  --color-black: #fcfaf6;
+  --color-gold: #80600f;
   --color-gold-bright: #a27c17;
   --color-gold-deep: #74570e;
   --color-gold-dark: #5e470b;
-  --color-surface: #efe8da;
-  --color-surface-deep: #f2ece0;
-  --color-surface-warm: #efe4cc;
+  --color-surface: #ffffff;
+  --color-surface-deep: #f6f1e7;
+  --color-surface-warm: #fbf0d9;
   --color-gray-50: oklch(13% 0.028 261.692);
   --color-gray-100: oklch(21% 0.034 264.665);
   --color-gray-200: oklch(27.8% 0.033 256.848);
@@ -315,7 +316,7 @@ select:-webkit-autofill {
   --color-green-100: oklch(39.3% 0.095 152.535);
   --color-green-200: oklch(44.8% 0.119 151.328);
   --color-green-300: oklch(52.7% 0.154 150.069);
-  --color-green-400: oklch(62.7% 0.194 149.214);
+  --color-green-400: oklch(50% 0.14 150);
   --color-green-500: oklch(72.3% 0.219 149.579);
   --color-green-600: oklch(79.2% 0.209 151.711);
   --color-green-700: oklch(87.1% 0.15 154.449);
@@ -326,7 +327,7 @@ select:-webkit-autofill {
   --color-yellow-100: oklch(42.1% 0.095 57.708);
   --color-yellow-200: oklch(47.6% 0.114 61.907);
   --color-yellow-300: oklch(55.4% 0.135 66.442);
-  --color-yellow-400: oklch(68.1% 0.162 75.834);
+  --color-yellow-400: oklch(54% 0.125 70);
   --color-yellow-500: oklch(79.5% 0.184 86.047);
   --color-yellow-600: oklch(85.2% 0.199 91.936);
   --color-yellow-700: oklch(90.5% 0.182 98.111);
@@ -749,7 +750,7 @@ select:-webkit-autofill {
 
 :root .storefront :is(a, button).bg-gold:hover { filter: brightness(1.08); }
 
-/* a page top on the 3D stage's lighting; dark in both themes */
+/* a page top or panel on the 3D stage's lighting */
 .page-stage {
   overflow: hidden;
   background:
@@ -757,8 +758,8 @@ select:-webkit-autofill {
     var(--deep);
 }
 
-/* page tops (not the homepage's dark panels) melt into the page below */
-.page-stage:not(.theme-dark) {
+/* page tops (not the homepage's panels) melt into the page below */
+.page-stage:not(.panel) {
   background:
     linear-gradient(to bottom, transparent 45%, var(--background)),
     radial-gradient(ellipse 65% 95% at 50% 20%, var(--glow), transparent 78%),
@@ -766,7 +767,7 @@ select:-webkit-autofill {
 }
 
 /* light theme: a soft tint of the same colour on ivory, no dark band */
-:root[data-theme="light"] .page-stage:not(.theme-dark) {
+:root[data-theme="light"] .page-stage:not(.panel) {
   background:
     linear-gradient(to bottom, transparent 35%, var(--background)),
     radial-gradient(
@@ -774,6 +775,28 @@ select:-webkit-autofill {
       color-mix(in srgb, var(--glow) 34%, var(--background)),
       var(--background) 80%
     );
+}
+
+/* light theme: a panel is a clear pastel of its own colour */
+:root[data-theme="light"] .glow-gold { --glow: #d39a2c; }
+
+:root[data-theme="light"] .page-stage.panel {
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--glow) 30%, #fff),
+    color-mix(in srgb, var(--glow) 11%, #fff) 70%
+  );
+}
+
+/* light theme: cards are white, so they stand off the page, and the
+   faintest text is a little darker so it stays easy to read */
+:root[data-theme="light"] .storefront .bg-white\/5 {
+  background-color: #fff;
+  box-shadow: 0 16px 36px -28px rgba(50, 35, 10, 0.5);
+}
+
+:root[data-theme="light"] .storefront :is(.text-white\/40, .text-white\/50, .text-white\/60, .text-white\/70) {
+  color: #4d5261;
 }
 
 /* a softer wash of the same light, for working pages; follows the theme */

@@ -246,10 +246,9 @@ export default function ProductClient({
               {/* the 50ml bottle can be turned in 3D */}
               {show3d && (
                 <div
-                  className="theme-dark absolute inset-0 z-20"
-                  style={{ background: `radial-gradient(ellipse 80% 70% at 50% 45%, ${look.glow}, ${look.deep})` }}
+                  className="page-stage panel !m-0 !rounded-none absolute inset-0 z-20"
                 >
-                  <Bottle3D name={baseName(product.name)} juice={look.juice} image={product.image} onDark />
+                  <Bottle3D name={baseName(product.name)} juice={look.juice} image={product.image} />
                 </div>
               )}
 
