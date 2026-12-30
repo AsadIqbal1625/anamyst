@@ -3,26 +3,26 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import { callFor } from "../lib/anaWords";
 import AnaMascot from "./AnaMascot";
 import a from "./assistant.module.css";
 
 /* The assistant's button. The chat itself is downloaded only when someone
    opens it, so it costs nothing on page load. It never opens by itself:
-   a small invitation appears once per visitor, and can be dismissed. */
+   Ana says a few short things on each page, then stays quiet. Once a
+   visitor closes her words or opens the chat, she says no more until
+   their next visit. */
 
 const ScentAssistantChat = dynamic(() => import("./ScentAssistantChat"), {
   ssr: false,
 });
 
-const INVITED_KEY = "anamyst_assistant_invited";
+const QUIET_KEY = "anamyst_ana_quiet";
 
-const markInvited = () => {
-  try {
-    localStorage.setItem(INVITED_KEY, "1");
-  } catch {
-    /* private browsing */
-  }
-};
+const FIRST = 3000; /* before she first speaks on a page */
+const SHOWN = 6000; /* how long each line stays */
+const PAUSE = 9000; /* silence between lines */
+const LINES = 3; /* lines on one page */
 
 export default function ScentAssistant() {
 
@@ -31,7 +31,7 @@ export default function ScentAssistant() {
   const [open, setOpen] = useState(false);
   /* once opened, the chat stays loaded so the conversation is kept */
   const [loaded, setLoaded] = useState(false);
-  const [invite, setInvite] = useState(false);
+  const [call, setCall] = useState("");
 
   /* never distract someone who is paying */
   const hidden =
@@ -41,24 +41,47 @@ export default function ScentAssistant() {
 
     if (hidden || loaded) return;
 
+    let timer;
+    let said = 0;
+
+    const speak = () => {
+
+      try {
+        if (sessionStorage.getItem(QUIET_KEY)) return;
+      } catch {
+        return;
+      }
+
+      setCall(callFor(pathname));
+      said += 1;
+
+      timer = setTimeout(() => {
+        setCall("");
+        if (said < LINES) timer = setTimeout(speak, PAUSE);
+      }, SHOWN);
+
+    };
+
+    timer = setTimeout(speak, FIRST);
+
+    return () => {
+      clearTimeout(timer);
+      setCall("");
+    };
+
+  }, [hidden, loaded, pathname]);
+
+  function quiet() {
+    setCall("");
     try {
-      if (localStorage.getItem(INVITED_KEY)) return;
+      sessionStorage.setItem(QUIET_KEY, "1");
     } catch {
-      return;
+      /* private browsing */
     }
-
-    const timer = setTimeout(() => {
-      markInvited();
-      setInvite(true);
-    }, 7000);
-
-    return () => clearTimeout(timer);
-
-  }, [hidden, loaded]);
+  }
 
   function openChat() {
-    markInvited();
-    setInvite(false);
+    quiet();
     setLoaded(true);
     setOpen(true);
   }
@@ -71,43 +94,26 @@ export default function ScentAssistant() {
 
       {!open && (
 
-        <div className="theme-dark fixed bottom-6 left-4 md:left-6 z-[9998] flex flex-col items-start gap-3">
-
-          {invite && (
-
-            <div className="relative max-w-[15rem] bg-black border border-gold/40 rounded-2xl px-4 py-3 pr-9 shadow-2xl">
-
-              <button
-                type="button"
-                onClick={openChat}
-                className="text-left text-sm text-white leading-relaxed"
-              >
-                Hi, I&apos;m Ana!{" "}
-                <span className="text-gold">Play my 20-second scent game?</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setInvite(false)}
-                aria-label="Dismiss"
-                className="absolute top-1.5 right-1.5 w-7 h-7 text-white/60 hover:text-gold"
-              >
-                ✕
-              </button>
-
-            </div>
-
-          )}
+        <div className={a.dock}>
 
           <button
             type="button"
             onClick={openChat}
-            aria-label="Find my scent"
-            title="Find my scent"
+            aria-label="Ask Ana to find my scent"
             className={a.launcher}
           >
-            <AnaMascot mood={invite ? "happy" : "idle"} level={0.6} />
+            <AnaMascot mood={call ? "happy" : "idle"} level={0.6} />
+            <span className={a.tag}>Ask Ana</span>
           </button>
+
+          {call && (
+
+            <div className={a.call}>
+              <button type="button" onClick={openChat}>{call}</button>
+              <button type="button" onClick={quiet} aria-label="Dismiss" className={a.hush}>✕</button>
+            </div>
+
+          )}
 
         </div>
 
