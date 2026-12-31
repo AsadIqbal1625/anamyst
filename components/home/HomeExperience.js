@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import { addToCart } from "../../lib/cart";
@@ -21,7 +22,7 @@ function add(product) {
 }
 
 /* plain <img>: Cloudinary already resizes and converts these */
-function Photo({ src, alt = "", width, sizes, eager }) {
+function Photo({ src, alt = "", width, sizes }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -29,7 +30,7 @@ function Photo({ src, alt = "", width, sizes, eager }) {
       srcSet={`${photo(src, Math.round(width / 2))} ${Math.round(width / 2)}w, ${photo(src, width)} ${width}w`}
       sizes={sizes}
       alt={alt}
-      loading={eager ? "eager" : "lazy"}
+      loading="lazy"
       decoding="async"
     />
   );
@@ -115,7 +116,7 @@ function Stage({ worlds }) {
         <div>
           {worlds.map((w, i) => (
             <button key={w.name} type="button" aria-pressed={i === index} onClick={() => choose(i)}>
-              <Photo src={w.image} width={160} sizes="72px" eager />
+              <Image src={w.image} alt="" width={90} height={74} sizes="90px" />
               <span>{w.name}</span>
             </button>
           ))}

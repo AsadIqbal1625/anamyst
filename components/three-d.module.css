@@ -14,12 +14,13 @@
 
 .bottle canvas:active { cursor: grabbing; }
 
-.poster {
+.bottle .poster {
   position: absolute;
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  height: 84%;
+  width: auto;
+  height: 90%;
   max-width: 60%;
   aspect-ratio: 2 / 3;
   object-fit: cover;

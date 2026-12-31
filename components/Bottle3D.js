@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Archivo } from "next/font/google";
-import { photo } from "../lib/scentWorlds";
 import s from "./three-d.module.css";
 
 /* The 3D bottle, for any page. It fills the box it is placed in. The 3D
@@ -114,8 +114,17 @@ export default function Bottle3D({ name, juice, image }) {
     <div className={`${label.variable} ${s.bottle}`}>
 
       {!ready && image && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className={s.poster} src={photo(image, 480)} fetchPriority="high" alt={`${name} by Anamyst`} />
+        /* the largest thing on the first screen: served from our own
+           address, so no second connection is needed before it shows */
+        <Image
+          className={s.poster}
+          src={image}
+          alt={`${name} by Anamyst`}
+          width={480}
+          height={720}
+          sizes="(min-width: 900px) 300px, 210px"
+          preload
+        />
       )}
 
       <canvas
