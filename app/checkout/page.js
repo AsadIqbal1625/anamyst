@@ -21,6 +21,7 @@ import {
 } from "../../lib/cart";
 
 import {
+  getCodStatus,
   getOrderTotals,
   getPricingBenefits,
   describeTierReward,
@@ -51,17 +52,13 @@ export default function CheckoutPage() {
     setLoading] =
     useState(false);
 
-  const [paymentMethod,
+  const [chosenMethod,
     setPaymentMethod] =
     useState("RAZORPAY");
 
-  const [codEnabled,
-    setCodEnabled] =
-    useState(true);
-
   const [settings,
     setSettings] =
-    useState({ shippingFee: 0, discountTiers: [] });
+    useState({ shippingFee: 0, discountTiers: [], codEnabled: false });
 
   /* NOTIFICATION PREFERENCES */
 
@@ -84,14 +81,6 @@ export default function CheckoutPage() {
         if (data.success && data.settings) {
 
           setSettings(data.settings);
-
-          if (data.settings.codEnabled === false) {
-
-            setCodEnabled(false);
-
-            setPaymentMethod("RAZORPAY");
-
-          }
 
         }
 
@@ -263,6 +252,12 @@ export default function CheckoutPage() {
     );
 
   }, [cart]);
+
+  /* Cash on Delivery opens once the cart reaches the store's minimum;
+     if the cart drops below it, the choice falls back to paying online */
+  const cod = getCodStatus(total, settings);
+
+  const paymentMethod = cod.available ? chosenMethod : "RAZORPAY";
 
   /* COUPON */
 
@@ -574,6 +569,10 @@ export default function CheckoutPage() {
               `/order-success?orderId=${data.order.orderId}`
 
             );
+
+          } else {
+
+            toast.error(data.error || "Could not place your order. Please try again.");
 
           }
 
@@ -1238,7 +1237,7 @@ export default function CheckoutPage() {
                         "UPI, Cards & Netbanking",
                     },
 
-                    ...(codEnabled
+                    ...(cod.enabled
                       ? [
                           {
                             id: "COD",
@@ -1246,8 +1245,12 @@ export default function CheckoutPage() {
                             title:
                               "Cash On Delivery",
 
+                            locked: !cod.available,
+
                             desc:
-                              Number(settings.codFee) > 0
+                              !cod.available
+                                ? `On orders of ₹${cod.minAmount} or more. Add ₹${cod.missing} more to use it.`
+                                : Number(settings.codFee) > 0
                                 ? `Pay after delivery · +₹${Number(
                                     settings.codFee
                                   )} fee`
@@ -1261,12 +1264,13 @@ export default function CheckoutPage() {
                     <button
                       key={method.id}
                       type="button"
+                      disabled={method.locked}
                       onClick={() =>
                         setPaymentMethod(
                           method.id
                         )
                       }
-                      className={`w-full rounded-2xl p-4 text-left border transition ${
+                      className={`w-full rounded-2xl p-4 text-left border transition disabled:border-dashed disabled:cursor-not-allowed ${
                         paymentMethod ===
                         method.id
 

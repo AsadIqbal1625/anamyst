@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { compressImage } from "../../../lib/compressImage";
+import { DEFAULT_COD_MIN } from "../../../lib/pricing";
 
 const fields = [
   { name: "storeName", label: "Store Name", type: "text" },
@@ -13,6 +14,7 @@ const fields = [
   { name: "instagram", label: "Instagram URL", type: "text" },
   { name: "shippingFee", label: "Shipping Fee (₹, charged below the lowest active free-shipping tier)", type: "number" },
   { name: "codFee", label: "Cash on Delivery Fee (₹, added to COD orders only)", type: "number" },
+  { name: "codMinAmount", label: "Cash on Delivery from (₹, smallest product total that can pay on delivery)", type: "number" },
 ];
 
 const emptyTier = {
@@ -35,7 +37,7 @@ export default function SettingsPage() {
       try {
         const res = await fetch("/api/settings");
         const data = await res.json();
-        if (data.success) setSettings(data.settings);
+        if (data.success) setSettings({ codMinAmount: DEFAULT_COD_MIN, ...data.settings });
       } catch (err) {
         console.log(err);
       } finally {

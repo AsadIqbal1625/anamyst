@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 import { getCartTotal } from "../lib/cart";
-import { getPricingBenefits, describeTierReward } from "../lib/pricing";
+import { getCodStatus, getPricingBenefits, describeTierReward } from "../lib/pricing";
 
 /* SITE-WIDE "SPEND MORE, SAVE MORE" BAR
    Shows on every storefront page (shop, product, cart, checkout — via
@@ -50,17 +50,15 @@ export default function TierPromoBar({ initialSettings = null }) {
 
   const activeTiers = tiers.filter((t) => t && t.active !== false);
 
-  if (activeTiers.length === 0) return null;
-
   const benefits = getPricingBenefits(total, tiers);
 
-  if (
-    !benefits.nextTier &&
-    !benefits.freeShipping &&
-    benefits.discountPercent === 0
-  ) {
-    return null;
-  }
+  const cod = getCodStatus(total, settings);
+
+  const hasOffer =
+    activeTiers.length > 0 &&
+    (benefits.nextTier || benefits.freeShipping || benefits.discountPercent > 0);
+
+  if (!hasOffer && !cod.enabled) return null;
 
   const campaign = settings.campaign;
 
@@ -86,9 +84,9 @@ export default function TierPromoBar({ initialSettings = null }) {
       }}
     >
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 text-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-center">
 
-        {benefits.nextTier ? (
+        {!hasOffer ? null : benefits.nextTier ? (
 
           <p className="text-xs sm:text-sm font-semibold tracking-wide text-gold">
 
@@ -128,6 +126,21 @@ export default function TierPromoBar({ initialSettings = null }) {
               discountPercent: benefits.discountPercent,
             })}
 
+          </p>
+
+        )}
+
+        {/* CASH ON DELIVERY, in its own colour beside the offer */}
+        {cod.enabled && (
+
+          <p className="rounded-full bg-[#1d5f66] text-[#ffffff] px-3.5 py-1 text-xs sm:text-sm font-semibold">
+            {cod.available && total > 0
+              ? "✓ Cash on Delivery available"
+              : total > 0
+              ? `Add ₹${cod.missing} more for Cash on Delivery`
+              : cod.minAmount > 0
+              ? `Cash on Delivery on orders ₹${cod.minAmount}+`
+              : "Cash on Delivery available"}
           </p>
 
         )}

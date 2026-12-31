@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { connectDB } from "../../../lib/mongodb";
 import Setting from "../../../models/Setting";
+import { revalidatePath } from "next/cache";
 
 /* GET STORE SETTINGS */
 export async function GET() {
@@ -36,6 +37,9 @@ export async function PUT(req) {
       body,
       { new: true, upsert: true }
     );
+
+    /* the offers bar is on every page, so refresh them all */
+    revalidatePath("/", "layout");
 
     return NextResponse.json({ success: true, settings });
   } catch (error) {

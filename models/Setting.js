@@ -55,6 +55,12 @@ const SettingSchema = new mongoose.Schema(
       default: 99,
     },
 
+    /* Cash on Delivery is offered from this product total upwards */
+    codMinAmount: {
+      type: Number,
+      default: 999,
+    },
+
     freeShippingAbove: {
       type: Number,
       default: 0,

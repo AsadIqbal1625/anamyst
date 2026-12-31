@@ -4,6 +4,7 @@ import { Bodoni_Moda, Jost } from "next/font/google";
 import Analytics from "../components/Analytics";
 import SiteShell from "../components/layout/SiteShell";
 import { connectDB } from "../lib/mongodb";
+import { DEFAULT_COD_MIN } from "../lib/pricing";
 import Coupon from "../models/Coupon";
 import Setting from "../models/Setting";
 
@@ -17,12 +18,14 @@ async function getOfferSettings() {
 
     const s = await Setting.findOne(
       { key: "store" },
-      "discountTiers campaign"
+      "discountTiers campaign codEnabled codMinAmount"
     ).lean();
 
     if (!s) return null;
 
     return {
+      codEnabled: s.codEnabled !== false,
+      codMinAmount: s.codMinAmount ?? DEFAULT_COD_MIN,
       discountTiers: (s.discountTiers || []).map((t) => ({
         label: t.label || "",
         minAmount: Number(t.minAmount) || 0,
